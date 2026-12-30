@@ -11,23 +11,25 @@
 <meta name="description" content="Stop typing and lose everything. A writing app with consequences.">
 <link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiQnJlYWsgVGhyb3VnaCIsInNob3J0X25hbWUiOiJCcmVha1Rocm91Z2giLCJzdGFydF91cmwiOiIuIiwiZGlzcGxheSI6InN0YW5kYWxvbmUiLCJiYWNrZ3JvdW5kX2NvbG9yIjoiI2Y2ZjFlNyIsInRoZW1lX2NvbG9yIjoiI2Y2ZjFlNyIsImljb25zIjpbXX0K">
 <title>Break Through</title>
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=EB+Garamond:ital,wght@0,400;1,400&family=Source+Sans+3:wght@300;400&family=JetBrains+Mono:wght@300;400&family=Literata:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=EB+Garamond:ital,wght@0,400;1,400&family=Source+Sans+3:wght@300;400&family=JetBrains+Mono:wght@300;400&family=Literata:ital,wght@0,400;1,400&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=EB+Garamond:ital,wght@0,400;1,400&family=Source+Sans+3:wght@300;400&family=JetBrains+Mono:wght@300;400&family=Literata:ital,wght@0,400;1,400&display=swap"></noscript>
+<!-- Pinned + integrity-checked: this script can read saved writing. Deferred so a slow CDN never blocks the app. -->
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <style>
 *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
 
 :root {
-  --bg:#f6f1e7; --text:#2a2318; --muted:#9a8e7e;
+  --bg:#f6f1e7; --text:#2a2318; --muted:#73685a;
   --danger-low:#d4a842; --danger-mid:#c96a28; --danger-high:#b83030;
   --flow:#c6502a; --flow-bg:#f6ebe0; --idea-bg:#2c3e6b; --transition:0.6s ease;
-  --peace-bg:#f0ede5; --peace-text:#22283a; --peace-muted:#8a93a8; --peace-accent:#6a92b8;
+  --peace-bg:#f0ede5; --peace-text:#22283a; --peace-muted:#606a81; --peace-accent:#6a92b8;
   --border-subtle:rgba(0,0,0,.10); --border-med:rgba(0,0,0,.14);
   --surface-hover:rgba(0,0,0,.04); --surface-active:rgba(0,0,0,.03);
   --toggle-track:rgba(0,0,0,.12); --toggle-thumb:#fff;
   --warn-low-bg:#f2ead8; --warn-mid-bg:#f0e0cc; --warn-high-bg:#ecd4c4;
   --pulse-peak:#e8cabb;
   --dead-bg:#180a08; --dead-text:#3a1a15;
-  --end-bg:#1a0a08; --end-h:#8a4a40; --end-sub:#5a2a25;
+  --end-bg:#1a0a08; --end-h:#b3685c; --end-sub:#bb645b;
   --streak-hot:#d04a10; --chaos-c:#8a5e2a; --warmup-c:#4a7a6a; --bd-dot:#d06028;
 }
 
@@ -35,91 +37,91 @@
 
 /* ── OCEAN ── */
 body.scheme-ocean {
-  --bg:#e2ecf6; --text:#1a2840; --muted:#7088a8;
+  --bg:#e2ecf6; --text:#1a2840; --muted:#516885;
   --danger-low:#c0982e; --danger-mid:#b86828; --danger-high:#a83030;
   --flow:#d86820; --flow-bg:#dceef4; --idea-bg:#1e3460;
-  --peace-bg:#dce8f5; --peace-text:#1a2840; --peace-muted:#6a82a5; --peace-accent:#b48048;
+  --peace-bg:#dce8f5; --peace-text:#1a2840; --peace-muted:#516787; --peace-accent:#b48048;
   --border-subtle:rgba(26,40,64,.12); --border-med:rgba(26,40,64,.18);
   --surface-hover:rgba(26,40,64,.05); --surface-active:rgba(26,40,64,.03);
   --toggle-track:rgba(26,40,64,.14);
   --warn-low-bg:#d6e4ee; --warn-mid-bg:#c8d6e8; --warn-high-bg:#c0cade;
   --pulse-peak:#bec4da;
   --dead-bg:#080e1a; --dead-text:#2a3858;
-  --end-bg:#060c18; --end-h:#4a6890; --end-sub:#2a4068;
+  --end-bg:#060c18; --end-h:#5a7daa; --end-sub:#577bbb;
   --streak-hot:#d06820; --chaos-c:#4a6a9a; --warmup-c:#a87040; --bd-dot:#d86820;
 }
 body.scheme-ocean.dark {
   /* bg lifted from 5% to 13% lightness for reduced eye fatigue on long sessions.
      All bg-derived values lifted proportionally to preserve visual hierarchy. */
-  --bg:#101c32; --text:#b0c4e0; --muted:#4a6088;
+  --bg:#101c32; --text:#b0c4e0; --muted:#6f86b1;
   --flow:#e89848; --flow-bg:#0e1a2a;
-  --peace-bg:#0e1a30; --peace-text:#a0b8d8; --peace-muted:#3e5878; --peace-accent:#d4a060;
+  --peace-bg:#0e1a30; --peace-text:#a0b8d8; --peace-muted:#6586af; --peace-accent:#d4a060;
   --border-subtle:rgba(120,160,220,.12); --border-med:rgba(120,160,220,.18);
   --surface-hover:rgba(120,160,220,.07); --surface-active:rgba(120,160,220,.04);
   --toggle-track:rgba(120,160,220,.18);
   --warn-low-bg:#16202e; --warn-mid-bg:#1c2638; --warn-high-bg:#22202e;
   --pulse-peak:#28222e;
   --dead-bg:#080c18; --dead-text:#1e2e48;
-  --end-bg:#080c18; --end-h:#4a6890; --end-sub:#2a4068;
+  --end-bg:#080c18; --end-h:#5c7eab; --end-sub:#577bbb;
   --streak-hot:#e09838; --chaos-c:#5a82b8; --warmup-c:#d09868; --bd-dot:#e89848;
 }
 
 /* ── FLORA ── */
 body.scheme-flora {
-  --bg:#e6f0e3; --text:#1e2a1a; --muted:#7a9070;
+  --bg:#e6f0e3; --text:#1e2a1a; --muted:#5b6b53;
   --danger-low:#b8982e; --danger-mid:#a87028; --danger-high:#983030;
   --flow:#c85028; --flow-bg:#deeae0; --idea-bg:#2a4a2e;
-  --peace-bg:#e0ece0; --peace-text:#1e2a1a; --peace-muted:#6a886a; --peace-accent:#b04868;
+  --peace-bg:#e0ece0; --peace-text:#1e2a1a; --peace-muted:#556e55; --peace-accent:#b04868;
   --border-subtle:rgba(30,42,26,.12); --border-med:rgba(30,42,26,.18);
   --surface-hover:rgba(30,42,26,.05); --surface-active:rgba(30,42,26,.03);
   --toggle-track:rgba(30,42,26,.14);
   --warn-low-bg:#dce8d8; --warn-mid-bg:#d4dcc8; --warn-high-bg:#ccd4c0;
   --pulse-peak:#ccd0ba;
   --dead-bg:#0a100a; --dead-text:#283828;
-  --end-bg:#080e08; --end-h:#5a8050; --end-sub:#384a34;
+  --end-bg:#080e08; --end-h:#5e8553; --end-sub:#64845c;
   --streak-hot:#c05818; --chaos-c:#5a7a4a; --warmup-c:#a85838; --bd-dot:#c85028;
 }
 body.scheme-flora.dark {
   /* bg lifted from 6% to 12% lightness for reduced eye fatigue. */
-  --bg:#162a18; --text:#b0c8a8; --muted:#4a6848;
+  --bg:#162a18; --text:#b0c8a8; --muted:#6d986a;
   --flow:#d86848; --flow-bg:#121e14;
-  --peace-bg:#141e16; --peace-text:#a0c0a0; --peace-muted:#3e5a40; --peace-accent:#c47088;
+  --peace-bg:#141e16; --peace-text:#a0c0a0; --peace-muted:#638f66; --peace-accent:#c47088;
   --border-subtle:rgba(100,170,100,.12); --border-med:rgba(100,170,100,.18);
   --surface-hover:rgba(100,170,100,.07); --surface-active:rgba(100,170,100,.04);
   --toggle-track:rgba(100,170,100,.18);
   --warn-low-bg:#1a2a18; --warn-mid-bg:#20281a; --warn-high-bg:#26201a;
   --pulse-peak:#2c241e;
   --dead-bg:#08100a; --dead-text:#1e2e1a;
-  --end-bg:#08100a; --end-h:#5a8050; --end-sub:#384a34;
+  --end-bg:#08100a; --end-h:#5e8654; --end-sub:#64855d;
   --streak-hot:#d86838; --chaos-c:#5a9a58; --warmup-c:#c87858; --bd-dot:#d86848;
 }
 
 /* ── INK ── */
 body.scheme-ink {
-  --bg:#f0f0f0; --text:#111111; --muted:#777777;
+  --bg:#f0f0f0; --text:#111111; --muted:#686868;
   --danger-low:#b89828; --danger-mid:#a86020; --danger-high:#a02020;
   --flow:#444444; --flow-bg:#eaeaea; --idea-bg:#222222;
-  --peace-bg:#ebebeb; --peace-text:#111111; --peace-muted:#707070; --peace-accent:#444444;
+  --peace-bg:#ebebeb; --peace-text:#111111; --peace-muted:#696969; --peace-accent:#444444;
   --border-subtle:rgba(0,0,0,.15); --border-med:rgba(0,0,0,.22);
   --surface-hover:rgba(0,0,0,.06); --surface-active:rgba(0,0,0,.04);
   --toggle-track:rgba(0,0,0,.18);
   --warn-low-bg:#e8e8e0; --warn-mid-bg:#e0dcd0; --warn-high-bg:#d8d0c8;
   --pulse-peak:#d0c8c0;
   --dead-bg:#000000; --dead-text:#222222;
-  --end-bg:#000000; --end-h:#666666; --end-sub:#444444;
+  --end-bg:#000000; --end-h:#767676; --end-sub:#767676;
   --streak-hot:#888888; --chaos-c:#555555; --warmup-c:#555555; --bd-dot:#666666;
 }
 body.scheme-ink.dark {
-  --bg:#0e0e0e; --text:#e0e0e0; --muted:#666666;
+  --bg:#0e0e0e; --text:#e0e0e0; --muted:#808080;
   --flow:#aaaaaa; --flow-bg:#141414;
-  --peace-bg:#111111; --peace-text:#d8d8d8; --peace-muted:#585858; --peace-accent:#aaaaaa;
+  --peace-bg:#111111; --peace-text:#d8d8d8; --peace-muted:#7e7e7e; --peace-accent:#aaaaaa;
   --border-subtle:rgba(220,220,220,.12); --border-med:rgba(220,220,220,.20);
   --surface-hover:rgba(220,220,220,.06); --surface-active:rgba(220,220,220,.04);
   --toggle-track:rgba(220,220,220,.18);
   --warn-low-bg:#181818; --warn-mid-bg:#1e1e1c; --warn-high-bg:#241c1c;
   --pulse-peak:#2a2020;
   --dead-bg:#000000; --dead-text:#1a1a1a;
-  --end-bg:#000000; --end-h:#777777; --end-sub:#555555;
+  --end-bg:#000000; --end-h:#777777; --end-sub:#767676;
   --streak-hot:#999999; --chaos-c:#888888; --warmup-c:#888888; --bd-dot:#888888;
 }
 
@@ -128,30 +130,30 @@ body.scheme-ink.dark {
    Dark:  pitch night lit by molten coals and fresh violence.
    No cool respite — the warmth is eternal, even in peace mode. */
 body.scheme-meridian {
-  --bg:#e6d4b0; --text:#180806; --muted:#947450;
+  --bg:#e6d4b0; --text:#180806; --muted:#6a5339;
   --danger-low:#a83010; --danger-mid:#82200c; --danger-high:#5a0a08;
   --flow:#8a3a1a; --flow-bg:#e0ceaa; --idea-bg:#38100a;
-  --peace-bg:#e2d2aa; --peace-text:#180806; --peace-muted:#947450; --peace-accent:#8a6840;
+  --peace-bg:#e2d2aa; --peace-text:#180806; --peace-muted:#6c553b; --peace-accent:#8a6840;
   --border-subtle:rgba(24,8,6,.15); --border-med:rgba(24,8,6,.22);
   --surface-hover:rgba(24,8,6,.05); --surface-active:rgba(24,8,6,.03);
   --toggle-track:rgba(24,8,6,.18); --toggle-thumb:#e6d4b0;
   --warn-low-bg:#dcc8a0; --warn-mid-bg:#d0b88c; --warn-high-bg:#b87860;
   --pulse-peak:#a87058;
   --dead-bg:#0a0402; --dead-text:#3a0e06;
-  --end-bg:#080200; --end-h:#7a1408; --end-sub:#4a0e06;
+  --end-bg:#080200; --end-h:#c8503a; --end-sub:#b8604c;
   --streak-hot:#c02010; --chaos-c:#8a3818; --warmup-c:#6a3418; --bd-dot:#947450;
 }
 body.scheme-meridian.dark {
-  --bg:#060200; --text:#c0785a; --muted:#5a1810;
+  --bg:#060200; --text:#c0785a; --muted:#a86c50;
   --flow:#e04820; --flow-bg:#0a0402;
-  --peace-bg:#080200; --peace-text:#b07054; --peace-muted:#4a1808; --peace-accent:#a86840;
+  --peace-bg:#080200; --peace-text:#b07054; --peace-muted:#a86c50; --peace-accent:#a86840;
   --border-subtle:rgba(192,120,90,.14); --border-med:rgba(192,120,90,.22);
   --surface-hover:rgba(192,120,90,.06); --surface-active:rgba(192,120,90,.04);
   --toggle-track:rgba(192,120,90,.20);
   --warn-low-bg:#200806; --warn-mid-bg:#2c0a06; --warn-high-bg:#3c0c08;
   --pulse-peak:#481008;
   --dead-bg:#040100; --dead-text:#2a0a06;
-  --end-bg:#040100; --end-h:#a02010; --end-sub:#6a1008;
+  --end-bg:#040100; --end-h:#c8503a; --end-sub:#b8604c;
   --streak-hot:#f04018; --chaos-c:#d03818; --warmup-c:#c03818; --bd-dot:#d04828;
 }
 
@@ -171,20 +173,20 @@ body.scheme-void {
   --warn-low-bg:#dde8f4; --warn-mid-bg:#d0dded; --warn-high-bg:#c8d0e8;
   --pulse-peak:#bcc8e0;
   --dead-bg:#04060e; --dead-text:#1a2438;
-  --end-bg:#03050e; --end-h:#3a5882; --end-sub:#1e3260;
+  --end-bg:#03050e; --end-h:#527ab2; --end-sub:#5276c9;
   --streak-hot:#2a78d4; --chaos-c:#4a6898; --warmup-c:#3a7888; --bd-dot:#2868c0;
 }
 body.scheme-void.dark {
-  --bg:#0e0e12; --text:#c4cfdd; --muted:#3a4458;
+  --bg:#0e0e12; --text:#c4cfdd; --muted:#6d7e9f;
   --flow:#5a9ae0; --flow-bg:#0a0e18;
-  --peace-bg:#0c1018; --peace-text:#b8c8dc; --peace-muted:#344058; --peace-accent:#6aa4e0;
+  --peace-bg:#0c1018; --peace-text:#b8c8dc; --peace-muted:#6a7ea7; --peace-accent:#6aa4e0;
   --border-subtle:rgba(160,196,255,.10); --border-med:rgba(160,196,255,.16);
   --surface-hover:rgba(160,196,255,.06); --surface-active:rgba(160,196,255,.04);
   --toggle-track:rgba(160,196,255,.16);
   --warn-low-bg:#101420; --warn-mid-bg:#14181e; --warn-high-bg:#181420;
   --pulse-peak:#1e1828;
   --dead-bg:#04040a; --dead-text:#14182a;
-  --end-bg:#03030a; --end-h:#3a5882; --end-sub:#1e3260;
+  --end-bg:#03030a; --end-h:#5079b1; --end-sub:#5175c8;
   --streak-hot:#5a9ae0; --chaos-c:#4a6898; --warmup-c:#5a9898; --bd-dot:#5a9ae0;
 }
 
@@ -192,17 +194,17 @@ body.scheme-void.dark {
    Also acts as the default dark palette: provides --toggle-thumb for any
    scheme+dark rule that doesn't override it. */
 body.dark {
-  --bg:#1a1510; --text:#d8cdb8; --muted:#6a5e4a;
+  --bg:#1a1510; --text:#d8cdb8; --muted:#928166;
   --danger-low:#c4982e; --danger-mid:#d06828; --danger-high:#d03838;
   --flow:#e08830; --flow-bg:#1e1812; --idea-bg:#2a2015;
-  --peace-bg:#1c1612; --peace-text:#c8bda8; --peace-muted:#5a4e3a; --peace-accent:#8aa0b8;
+  --peace-bg:#1c1612; --peace-text:#c8bda8; --peace-muted:#937f5f; --peace-accent:#8aa0b8;
   --border-subtle:rgba(216,205,184,.12); --border-med:rgba(216,205,184,.18);
   --surface-hover:rgba(216,205,184,.06); --surface-active:rgba(216,205,184,.04);
   --toggle-track:rgba(216,205,184,.18); --toggle-thumb:var(--text);
   --warn-low-bg:#221a10; --warn-mid-bg:#2a1e14; --warn-high-bg:#2e1e18;
   --pulse-peak:#34221c;
   --dead-bg:#0a0806; --dead-text:#2a2018;
-  --end-bg:#0a0806; --end-h:#8a7048; --end-sub:#5a4828;
+  --end-bg:#0a0806; --end-h:#91754b; --end-sub:#927541;
   --streak-hot:#e88830; --chaos-c:#a88848; --warmup-c:#8a9878; --bd-dot:#e08830;
 }
 body.dark { background:var(--bg); color:var(--text); }
@@ -357,6 +359,15 @@ body.dead #editor { color:var(--dead-text); opacity:.3; }
 #idea-count.visible { display:inline; }
 #idea-count:hover { color:var(--text); }
 
+/* Touch devices have no Cmd+I, so they get a button (html.touch is set in JS). */
+#idea-btn {
+  display:none; font-family:'EB Garamond',serif; font-size:13px; letter-spacing:.06em;
+  color:var(--muted); background:transparent; border:1px solid var(--border-med);
+  border-radius:3px; padding:0 12px; min-height:44px; cursor:pointer; touch-action:manipulation;
+}
+html.touch #idea-btn { display:inline-block; }
+html.touch #cmd-hint { display:none; }
+
 /* ── Idea capture overlay ── */
 #idea-overlay {
   position:fixed; inset:0;
@@ -364,9 +375,9 @@ body.dead #editor { color:var(--dead-text); opacity:.3; }
   backdrop-filter:blur(3px);
   display:flex; flex-direction:column;
   align-items:center; justify-content:center;
-  z-index:180; opacity:0; pointer-events:none; transition:background .3s, opacity .2s;
+  z-index:180; opacity:0; visibility:hidden; pointer-events:none; transition:background .3s, opacity .2s, visibility 0s linear .2s;
 }
-#idea-overlay.show { opacity:1; pointer-events:all; }
+#idea-overlay.show { opacity:1; pointer-events:all; visibility:visible; transition:opacity .2s; }
 
 /* Live danger strip inside idea overlay */
 #idea-danger-strip {
@@ -385,7 +396,7 @@ body.dead #editor { color:var(--dead-text); opacity:.3; }
 }
 #idea-label {
   font-family:'EB Garamond',serif; font-size:11px; letter-spacing:.2em; text-transform:uppercase;
-  color:rgba(160,190,240,.65); margin-bottom:12px; display:block;
+  color:rgba(190,208,245,.9); margin-bottom:12px; display:block;
 }
 #idea-input {
   width:100%; background:transparent; border:none;
@@ -393,27 +404,27 @@ body.dead #editor { color:var(--dead-text); opacity:.3; }
   font-family:'Lora',serif; font-size:18px; font-style:italic;
   color:rgba(220,230,255,.92); padding:8px 0; outline:none;
 }
-#idea-input::placeholder { color:rgba(140,165,220,.38); }
+#idea-input::placeholder { color:rgba(190,208,245,.75); }
 #idea-hint {
   font-family:'EB Garamond',serif; font-size:11px; letter-spacing:.1em;
-  color:rgba(140,165,220,.42); margin-top:12px; text-align:right;
+  color:rgba(190,208,245,.85); margin-top:12px; text-align:right;
 }
 
 /* ── Distraction overlay ── */
 #distraction-overlay {
   position:fixed; inset:0; background:rgba(15,15,30,.97);
   display:flex; flex-direction:column; align-items:center; justify-content:center;
-  z-index:150; opacity:0; pointer-events:none; transition:opacity .3s; cursor:pointer;
+  z-index:150; opacity:0; visibility:hidden; pointer-events:none; transition:opacity .3s, visibility 0s linear .3s; cursor:pointer;
 }
-#distraction-overlay.show { opacity:1; pointer-events:all; }
+#distraction-overlay.show { opacity:1; pointer-events:all; visibility:visible; transition:opacity .3s; }
 #distraction-overlay h3 {
   font-family:'EB Garamond',serif; font-size:18px; font-weight:400;
-  letter-spacing:.12em; text-transform:uppercase; color:#6060a0; margin-bottom:10px;
+  letter-spacing:.12em; text-transform:uppercase; color:#8a8ac0; margin-bottom:10px;
 }
-#distraction-overlay p { font-family:'Lora',serif; font-size:14px; font-style:italic; color:#404060; margin-bottom:32px; }
+#distraction-overlay p { font-family:'Lora',serif; font-size:14px; font-style:italic; color:#8a8ab8; margin-bottom:32px; }
 #distraction-timer { font-family:'EB Garamond',serif; font-size:56px; color:#8080c0; letter-spacing:.04em; margin-bottom:8px; transition:color .3s; }
-#distraction-timer.urgent { color:var(--danger-high); }
-#distraction-sub { font-family:'EB Garamond',serif; font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:#404060; }
+#distraction-timer.urgent { color:#e06a58; }
+#distraction-sub { font-family:'EB Garamond',serif; font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:#8a8ab8; }
 
 /* ── Thesaurus overlay (peace mode only) ── */
 #thesaurus-overlay {
@@ -423,17 +434,17 @@ body.dead #editor { color:var(--dead-text); opacity:.3; }
   display:flex; align-items:flex-start; justify-content:center;
   padding:12vh 0 48px;
   overflow-y:auto; overscroll-behavior:contain;
-  z-index:180; opacity:0; pointer-events:none;
-  transition:opacity .2s;
+  z-index:180; opacity:0; visibility:hidden; pointer-events:none;
+  transition:opacity .2s, visibility 0s linear .2s;
 }
-#thesaurus-overlay.show { opacity:1; pointer-events:all; }
+#thesaurus-overlay.show { opacity:1; pointer-events:all; visibility:visible; transition:opacity .2s; }
 #thesaurus-box {
   width:100%; max-width:540px; padding:0 32px;
   animation:ideaSlideIn .2s ease;
 }
 #thesaurus-label {
   font-family:'EB Garamond',serif; font-size:11px; letter-spacing:.2em; text-transform:uppercase;
-  color:rgba(160,190,240,.7); margin-bottom:12px; display:block;
+  color:rgba(190,208,245,.9); margin-bottom:12px; display:block;
 }
 #thesaurus-input {
   width:100%; background:transparent; border:none;
@@ -442,7 +453,7 @@ body.dead #editor { color:var(--dead-text); opacity:.3; }
   color:#fff; padding:8px 0; outline:none;
   caret-color:rgba(160,190,240,.9);
 }
-#thesaurus-input::placeholder { color:rgba(160,190,240,.45); font-style:italic; }
+#thesaurus-input::placeholder { color:rgba(190,208,245,.75); font-style:italic; }
 #thesaurus-input:focus { border-bottom-color:rgba(160,190,240,.6); }
 #thesaurus-results {
   margin-top:20px; min-height:180px;
@@ -450,7 +461,7 @@ body.dead #editor { color:var(--dead-text); opacity:.3; }
 }
 .thes-sense-label {
   font-family:'Lora',serif; font-style:italic; font-size:13px;
-  color:rgba(160,190,240,.72); line-height:1.5;
+  color:rgba(190,208,245,.9); line-height:1.5;
   padding-left:10px; margin-bottom:10px;
   border-left:2px solid rgba(160,190,240,.28);
 }
@@ -464,12 +475,12 @@ body.dead #editor { color:var(--dead-text); opacity:.3; }
 .thes-word:hover { background:rgba(160,190,240,.22); color:#fff; border-color:rgba(160,190,240,.55); }
 .thes-status {
   font-family:'Lora',serif; font-style:italic; font-size:14px;
-  color:rgba(160,190,240,.55);
+  color:rgba(190,208,245,.85);
 }
 #thesaurus-hint {
   margin-top:20px;
   font-family:'EB Garamond',serif; font-size:11px; letter-spacing:.12em;
-  color:rgba(160,190,240,.45); text-align:center;
+  color:rgba(190,208,245,.85); text-align:center;
 }
 
 /* ── Mode selector ── */
@@ -499,15 +510,13 @@ body.dead #editor { color:var(--dead-text); opacity:.3; }
 ══════════════════════════════════════════ */
 #setup {
   position:fixed; inset:0; background:var(--bg);
-  display:flex; flex-direction:column; align-items:center; justify-content:center;
-  z-index:100; transition:opacity .5s, transform .5s; overflow-y:auto; padding:48px 20px;
+  display:flex; flex-direction:column; align-items:center;
+  z-index:100; transition:opacity .5s, transform .5s, visibility 0s; overflow-y:auto; padding:48px 20px;
 }
-#setup.hidden { opacity:0; pointer-events:none; transform:translateY(-12px); }
-/* When options panel is open, the setup stack usually exceeds the viewport.
-   `justify-content:center` + `overflow-y:auto` clips the top of overflowing
-   content (flexbox scroll bug), making the mode selector unreachable.
-   Switching to flex-start keeps every child scrollable. */
-#setup.options-open { justify-content:flex-start; }
+#setup.hidden { opacity:0; pointer-events:none; transform:translateY(-12px); visibility:hidden; transition:opacity .5s, transform .5s, visibility 0s linear .5s; }
+/* Auto margins centre the stack when it fits. justify-content:center would clip the
+   top (the mode selector) whenever the content is taller than the window. */
+#setup::before, #setup::after { content:''; margin:auto; }
 /* In a column flex container, children have flex-shrink:1 by default. When
    total content exceeds the viewport, every child gets squished — notably
    #mode-selector collapses to its 1px borders because it has overflow:hidden.
@@ -523,6 +532,8 @@ body.dead #editor { color:var(--dead-text); opacity:.3; }
 #setup-hero .subtitle { font-family:'Lora',serif; font-size:14px; font-style:italic; color:var(--flow); margin-bottom:14px; }
 #setup-streak { font-family:'EB Garamond',serif; font-size:13px; letter-spacing:.06em; color:var(--muted); min-height:20px; }
 #setup-streak span { color:var(--streak-hot); }
+#setup-notice { font-family:'Lora',serif; font-size:13px; font-style:italic; color:var(--text); }
+#setup-notice:not(:empty) { margin-top:8px; }
 
 /* Intention */
 #intention-wrap { width:100%; max-width:500px; margin-bottom:36px; text-align:center; }
@@ -650,31 +661,31 @@ body.dead #editor { color:var(--dead-text); opacity:.3; }
   position:fixed; inset:0;
   background:rgba(30,10,8,.95);
   display:flex; flex-direction:column; align-items:center; justify-content:center;
-  z-index:190; opacity:0; pointer-events:none; transition:opacity .2s;
+  z-index:190; opacity:0; visibility:hidden; pointer-events:none; transition:opacity .2s, visibility 0s linear .2s;
   cursor:pointer;
 }
 body.dark #death-confirm { background:rgba(6,8,16,.95); }
-#death-confirm.show { opacity:1; pointer-events:all; }
+#death-confirm.show { opacity:1; pointer-events:all; visibility:visible; transition:opacity .2s; }
 #death-confirm h3 {
   font-family:'EB Garamond',serif; font-size:18px; font-weight:400;
-  letter-spacing:.14em; text-transform:uppercase; color:var(--danger-high); margin-bottom:12px;
+  letter-spacing:.14em; text-transform:uppercase; color:#e06a58; margin-bottom:12px;
 }
 #death-confirm-countdown {
-  font-family:'EB Garamond',serif; font-size:64px; color:var(--danger-high);
+  font-family:'EB Garamond',serif; font-size:64px; color:#e06a58;
   letter-spacing:.04em; margin-bottom:8px; transition:transform .15s;
 }
 .death-confirm-sub {
   font-family:'Lora',serif; font-size:13px; font-style:italic;
-  color:rgba(180,80,60,.5);
+  color:#d08a7c;
 }
 
 /* ── End screen ── */
 #end-screen {
   position:fixed; inset:0; background:var(--end-bg);
   display:flex; flex-direction:column; align-items:center; justify-content:center;
-  opacity:0; pointer-events:none; transition:opacity .8s; z-index:200;
+  opacity:0; visibility:hidden; pointer-events:none; transition:opacity .8s, visibility 0s linear .8s; z-index:200;
 }
-#end-screen.show { opacity:1; pointer-events:all; }
+#end-screen.show { opacity:1; pointer-events:all; visibility:visible; transition:opacity .8s; }
 #end-screen h2 { font-family:'EB Garamond',serif; font-size:22px; font-weight:400; color:var(--end-h); letter-spacing:.1em; text-transform:uppercase; margin-bottom:12px; }
 #end-screen .end-stats { font-family:'Lora',serif; font-size:14px; font-style:italic; color:var(--end-sub); margin-bottom:40px; }
 #end-screen .end-btns { display:flex; gap:16px; }
@@ -686,13 +697,18 @@ body.dark #death-confirm { background:rgba(6,8,16,.95); }
 /* ── Win screen ── */
 #win-screen {
   position:fixed; inset:0; background:var(--bg);
-  display:flex; flex-direction:column; align-items:center; justify-content:center;
-  opacity:0; pointer-events:none; transition:opacity .8s; z-index:200;
+  display:flex; flex-direction:column; align-items:center;
+  overflow-y:auto; padding:32px 0;
+  opacity:0; visibility:hidden; pointer-events:none; transition:opacity .8s, visibility 0s linear .8s; z-index:200;
 }
-#win-screen.show { opacity:1; pointer-events:all; }
+/* Auto margins centre short content but, unlike justify-content:center, never clip tall content. */
+#win-screen::before, #win-screen::after { content:''; margin:auto; }
+#win-screen > * { flex-shrink:0; }
+#win-screen h2:focus, #end-screen h2:focus { outline:none; }
+#win-screen.show { opacity:1; pointer-events:all; visibility:visible; transition:opacity .8s; }
 #win-screen h2 { font-family:'EB Garamond',serif; font-size:22px; font-weight:400; color:var(--text); letter-spacing:.08em; margin-bottom:10px; }
 .win-stats  { font-family:'Lora',serif; font-size:14px; font-style:italic; color:var(--muted); margin-bottom:4px; }
-.win-streak { font-family:'EB Garamond',serif; font-size:13px; letter-spacing:.06em; color:var(--streak-hot); margin-bottom:4px; }
+.win-streak { text-align:center; padding:0 20px; font-family:'EB Garamond',serif; font-size:13px; letter-spacing:.06em; color:var(--streak-hot); margin-bottom:4px; }
 .win-wpm    { font-family:'EB Garamond',serif; font-size:13px; letter-spacing:.06em; color:var(--muted); margin-bottom:20px; }
 #win-note-wrap { width:100%; max-width:460px; margin:0 auto 24px; padding:0 20px; }
 #win-note-input {
@@ -701,7 +717,7 @@ body.dark #death-confirm { background:rgba(6,8,16,.95); }
   font-family:'Lora',serif; font-size:14px; font-style:italic;
   color:var(--text); padding:8px 0; outline:none; text-align:center;
 }
-#win-note-input::placeholder { color:var(--muted); opacity:.6; }
+#win-note-input::placeholder { color:var(--muted); opacity:1; }
 #win-note-input:focus { border-bottom-color:var(--border-med); }
 
 /* Archive section */
@@ -751,7 +767,7 @@ body.dark #death-confirm { background:rgba(6,8,16,.95); }
 #win-ideas-list { list-style:none; }
 #win-ideas-list li { font-family:'Lora',serif; font-size:13px; font-style:italic; color:var(--text); padding:4px 0; border-bottom:1px solid var(--border-subtle); }
 #win-ideas-list li:last-child { border-bottom:none; }
-#win-screen .end-btns { display:flex; gap:16px; }
+#win-screen .end-btns { display:flex; gap:16px; flex-wrap:wrap; justify-content:center; padding:0 16px; }
 .win-btn { font-family:'EB Garamond',serif; font-size:14px; letter-spacing:.1em; text-transform:uppercase; padding:10px 28px; border:1px solid var(--border-med); background:transparent; color:var(--text); border-radius:3px; cursor:pointer; transition:all .2s; }
 .win-btn:hover { background:var(--surface-hover); }
 .win-btn.primary { background:var(--text); color:var(--bg); }
@@ -767,11 +783,11 @@ body.dark #death-confirm { background:rgba(6,8,16,.95); }
 /* ── Stats overlay ── */
 #stats-overlay {
   position:fixed; inset:0; background:var(--bg);
-  z-index:210; opacity:0; pointer-events:none;
-  transition:opacity .4s;
+  z-index:210; opacity:0; visibility:hidden; pointer-events:none;
+  transition:opacity .4s, visibility 0s linear .4s;
   overflow-y:auto; -webkit-overflow-scrolling:touch;
 }
-#stats-overlay.show { opacity:1; pointer-events:all; }
+#stats-overlay.show { opacity:1; pointer-events:all; visibility:visible; transition:opacity .4s; }
 #stats-inner {
   max-width:540px; margin:0 auto; padding:48px 32px 64px;
 }
@@ -831,11 +847,11 @@ body.dark #death-confirm { background:rgba(6,8,16,.95); }
 #hour-labels {
   display:flex; justify-content:space-between;
   font-family:'EB Garamond',serif; font-size:10px; letter-spacing:.06em;
-  color:var(--muted); margin-top:4px; opacity:.6;
+  color:var(--muted); margin-top:4px;
 }
 #stat-pace {
   font-family:'Lora',serif; font-size:12px; font-style:italic;
-  color:var(--muted); opacity:.5; margin-top:14px;
+  color:var(--muted); margin-top:14px;
 }
 
 /* Setup stats button — persistent dashed underline signals it's clickable.
@@ -863,14 +879,14 @@ body.dark #death-confirm { background:rgba(6,8,16,.95); }
   color:var(--muted); letter-spacing:.02em;
   overflow:hidden; text-overflow:ellipsis; white-space:nowrap; flex:1;
 }
-#device-copy-btn, #device-link-btn {
+#device-copy-btn, #device-link-btn, #archive-export-btn {
   font-family:'EB Garamond',serif; font-size:12px; letter-spacing:.08em;
   text-transform:uppercase; padding:5px 12px;
   border:1px solid var(--border-med); border-radius:3px;
   background:transparent; color:var(--text); cursor:pointer;
   transition:all .2s; white-space:nowrap;
 }
-#device-copy-btn:hover, #device-link-btn:hover { background:var(--surface-hover); }
+#device-copy-btn:hover, #device-link-btn:hover, #archive-export-btn:hover { background:var(--surface-hover); }
 #device-link-row {
   display:flex; align-items:center; gap:8px; margin-bottom:8px;
 }
@@ -882,9 +898,11 @@ body.dark #death-confirm { background:rgba(6,8,16,.95); }
 }
 #device-link-input:focus { border-bottom-color:var(--border-med); }
 #device-link-input::placeholder { color:var(--muted); font-family:'Lora',serif; font-size:11px; font-style:italic; }
-#device-note {
+#archive-export-btn { margin-top:16px; }
+#archive-note-local { margin-top:8px; }
+#archive-note-local, #device-note {
   font-family:'Lora',serif; font-size:11px; font-style:italic;
-  color:var(--muted); opacity:.6;
+  color:var(--muted);
 }
 #device-link-msg {
   font-family:'EB Garamond',serif; font-size:12px; letter-spacing:.06em;
@@ -902,21 +920,28 @@ body.dark #death-confirm { background:rgba(6,8,16,.95); }
   font-family:'EB Garamond',serif; font-size:10px; letter-spacing:.15em;
   text-transform:uppercase; font-weight:500;
   padding:4px 9px; border-radius:3px; cursor:pointer;
-  background:transparent; color:rgba(184,48,48,.85);
-  border:1px solid rgba(184,48,48,.6);
+  background:transparent; color:var(--danger-high);
+  border:1px solid var(--danger-high);
   transition:color .2s, border-color .2s, background .2s;
 }
 #emergency-btn.visible { display:inline-flex; }
-#emergency-btn:hover { color:rgba(184,48,48,1); border-color:rgba(184,48,48,1); background:rgba(184,48,48,.08); }
+#emergency-btn.finish, #emergency-btn.finish:hover { color:var(--peace-muted); border-color:var(--peace-muted); }
+#emergency-btn.finish:hover { background:var(--surface-hover); }
+#emergency-btn:hover { background:rgba(184,48,48,.08); }
 /* Nudge topbar's left content right when the emergency button is showing.
    Uses a body class (not :has()) for broader browser support and repaint stability. */
 body.has-emergency #topbar { padding-left:100px; }
 @media (max-width:600px) {
-  body.has-emergency #topbar { padding-left:90px; }
+  /* Same row and height as the word count and "+ idea" button. */
+  #emergency-btn { top:calc(20px + env(safe-area-inset-top)); left:20px; min-height:44px; }
+  body.has-emergency #topbar { padding-left:114px; }
+  body.has-emergency #left-stats { min-height:44px; flex-wrap:wrap; white-space:nowrap; }
+  /* Invisible badges shouldn't take up room on a narrow screen. */
+  #flow-indicator:not(.visible), #chaos-badge:not(.visible), #warmup-badge:not(.visible) { display:none; }
+  body.keyboard-open #emergency-btn { top:calc(10px + env(safe-area-inset-top)); }
 }
 @media (max-width:380px) {
-  #emergency-btn { top:16px; left:14px; font-size:9px; padding:3px 7px; letter-spacing:.12em; }
-  body.has-emergency #topbar { padding-left:80px; }
+  #emergency-btn { font-size:9px; padding:3px 7px; letter-spacing:.12em; }
 }
 
 /* ── Dark mode toggle ── */
@@ -1027,7 +1052,8 @@ html { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-are
   #intention-ghost { padding:16px 20px 0; font-size:12px; }
 
   /* Setup screen */
-  #setup { padding:32px 16px; justify-content:flex-start; padding-top:60px; }
+  #setup { padding:32px 16px; padding-top:60px; }
+  #setup::before { display:none; }
   #setup-hero { margin-bottom:28px; }
   #setup-hero h1 { font-size:24px; }
   #setup-hero .subtitle { font-size:13px; }
@@ -1140,6 +1166,7 @@ body.keyboard-open #danger-bar-wrap { padding-top:6px; }
     <h1 id="setup-title">Break Through</h1>
     <p class="subtitle" id="setup-subtitle">Stop typing and lose everything.</p>
     <p id="setup-streak"></p>
+    <p id="setup-notice" role="status"></p>
     <button id="setup-stats-btn" type="button">Your writing</button>
   </div>
 
@@ -1171,8 +1198,8 @@ body.keyboard-open #danger-bar-wrap { padding-top:6px; }
         <button class="opt-btn" id="custom-goal-btn">Custom</button>
       </div>
       <div class="custom-input-wrap" id="custom-goal-wrap">
-        <input type="number" id="custom-goal-input" min="1" max="999" placeholder="30">
-        <span id="custom-goal-unit" title="Click to toggle minutes / words" style="cursor:pointer; border-bottom:1px dashed currentColor; padding-bottom:1px; opacity:.4;">min</span>
+        <input type="number" id="custom-goal-input" min="1" max="99999" inputmode="numeric" aria-label="Custom goal">
+        <span id="custom-goal-unit" title="Click to toggle minutes / words" style="cursor:pointer; border-bottom:1px dashed currentColor; padding-bottom:1px;">min</span>
       </div>
     </div>
   </div>
@@ -1262,7 +1289,7 @@ body.keyboard-open #danger-bar-wrap { padding-top:6px; }
 
     <p class="options-note">
       Chaos mode blocks cursor movement and limits backspace.<br>
-      Cmd+I captures ideas mid-session without breaking your flow.
+      <span id="idea-tip">Cmd+I captures ideas mid-session without breaking your flow.</span>
     </p>
   </div>
 
@@ -1278,6 +1305,7 @@ body.keyboard-open #danger-bar-wrap { padding-top:6px; }
       <span id="wordcount">0 words</span>
       <div id="flow-indicator"><div id="flow-dot"></div><span id="flow-label">Flow</span></div>
       <span id="idea-count"></span>
+      <button id="idea-btn" type="button">+ idea</button>
     </div>
     <div id="right-stats">
       <span id="chaos-badge">Chaos</span>
@@ -1337,7 +1365,7 @@ body.keyboard-open #danger-bar-wrap { padding-top:6px; }
 
 <!-- ══ END SCREEN ══ -->
 <div id="end-screen">
-  <h2>All is lost.</h2>
+  <h2 id="end-heading" tabindex="-1">All is lost.</h2>
   <p class="end-stats" id="end-stats"></p>
   <div class="end-btns">
     <button class="end-btn primary" onclick="tryAgain()">Try again</button>
@@ -1347,7 +1375,7 @@ body.keyboard-open #danger-bar-wrap { padding-top:6px; }
 
 <!-- ══ WIN SCREEN ══ -->
 <div id="win-screen">
-  <h2 id="win-heading">Done.</h2>
+  <h2 id="win-heading" tabindex="-1">Done.</h2>
   <p class="win-stats"  id="win-stats"></p>
   <p class="win-streak" id="win-streak-el"></p>
   <p class="win-wpm"    id="win-wpm"></p>
@@ -1363,11 +1391,11 @@ body.keyboard-open #danger-bar-wrap { padding-top:6px; }
     <textarea id="win-text-area" readonly spellcheck="false"></textarea>
   </div>
   <div class="end-btns">
-    <button class="win-btn primary" onclick="saveText();flushPendingSession();">Download</button>
+    <button class="win-btn primary" onclick="saveText()">Download</button>
     <button class="win-btn" onclick="showWinText()">Read &amp; copy</button>
-    <button class="win-btn" onclick="flushPendingSession();openStats();">Your writing</button>
+    <button class="win-btn" onclick="openStats()">Your writing</button>
     <button class="win-btn" onclick="tryAgain()">Again</button>
-    <button class="win-btn" onclick="flushPendingSession();backToSetup();">Change settings</button>
+    <button class="win-btn" onclick="backToSetup()">Change settings</button>
   </div>
 </div>
 
@@ -1420,6 +1448,8 @@ body.keyboard-open #danger-bar-wrap { padding-top:6px; }
       <div id="archive-section">
         <span class="stat-section-label">Your sessions</span>
         <div id="archive-list"></div>
+        <button id="archive-export-btn" type="button" onclick="exportArchive()">Export all</button>
+        <p id="archive-note-local">Your writing is stored only in this browser. Export a copy now and then.</p>
       </div>
       <div id="device-section">
         <span class="stat-section-label">Sync across devices</span>
@@ -1455,8 +1485,14 @@ body.keyboard-open #danger-bar-wrap { padding-top:6px; }
 // ══════════════════════════════════════════════
 const storage = {
   get(key, fallback){ try{ const v=localStorage.getItem(key); return v==null?fallback:JSON.parse(v); }catch{ return fallback; } },
-  set(key, val){ try{ localStorage.setItem(key, JSON.stringify(val)); }catch{} }
+  // Returns false when the write failed (e.g. storage is full) so callers can warn.
+  set(key, val){ try{ localStorage.setItem(key, JSON.stringify(val)); return true; }catch{ return false; } },
+  remove(key){ try{ localStorage.removeItem(key); }catch{} }
 };
+// Read a stored integer. Unlike `parseInt(x)||fallback`, a saved 0 stays 0.
+function storedInt(key, fallback){ const n=parseInt(localStorage.getItem(key)); return Number.isNaN(n)?fallback:n; }
+function newId(){ return crypto.randomUUID?crypto.randomUUID():'d-'+Date.now()+'-'+Math.random().toString(36).slice(2); }
+const plural = (n, word) => n.toLocaleString()+' '+word+(n===1?'':'s');
 
 // Within a group of buttons, mark one as the only selected member.
 function selectOnly(groupSelector, el){
@@ -1469,11 +1505,15 @@ function selectOnly(groupSelector, el){
 // ══════════════════════════════════════════════
 const getSD = () => storage.get('wod_streak', {});
 const setSD = d  => storage.set('wod_streak', d);
-function dayKey(offset=0){ return new Date(Date.now()+offset*86400000).toISOString().slice(0,10); }
+// Local calendar day (not UTC), so an evening session counts for the day you wrote it.
+function dayKey(offset=0){
+  const d=new Date(Date.now()); d.setHours(12,0,0,0); d.setDate(d.getDate()+offset);
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
 
 function incrementStreak(){
   const d=getSD(), today=dayKey();
-  if(d.lastDay===today) return d.count||1;
+  if(d.lastDay>=today) return d.count||1; // > covers days saved as UTC by older versions
   const yesterday=dayKey(-1), two=dayKey(-2);
   if(d.lastDay===yesterday){ d.count=(d.count||0)+1; d.graceUsed=false; }
   else if(d.lastDay===two&&!d.graceUsed){ d.count=(d.count||0)+1; d.graceUsed=true; }
@@ -1484,7 +1524,7 @@ function getCurrentStreak(){
   const d=getSD();
   if(!d.lastDay) return {count:0,grace:false};
   const today=dayKey(),y=dayKey(-1),two=dayKey(-2);
-  if(d.lastDay===today||d.lastDay===y) return {count:d.count||0,grace:false};
+  if(d.lastDay>=today||d.lastDay===y) return {count:d.count||0,grace:false};
   if(d.lastDay===two&&!d.graceUsed)    return {count:d.count||0,grace:true};
   return {count:0,grace:false};
 }
@@ -1493,7 +1533,7 @@ function getCurrentStreak(){
 //  AUDIO
 // ══════════════════════════════════════════════
 let audioCtx=null, useSound=storage.get('wod_use_sound', true);
-let fxVolume = Math.max(0, Math.min(300, parseInt(localStorage.getItem('wod_volume')) || 100)) / 100;
+let fxVolume = Math.max(0, Math.min(300, storedInt('wod_volume', 100))) / 100;
 function initAudio(){ if(audioCtx)return; audioCtx=new(window.AudioContext||window.webkitAudioContext)(); }
 
 function playKeyClick(dangerPct=0){
@@ -1527,7 +1567,7 @@ function playIdeaPing(){
 // or an external audio file (storm) routed through the same gain node.
 let ambientNode=null, ambientGain=null, ambientFilter=null, ambientAudioEl=null, ambientMediaSource=null;
 let ambientType = localStorage.getItem('wod_ambient') || 'off';
-let ambientVolume = Math.max(0, Math.min(100, parseInt(localStorage.getItem('wod_ambient_vol')) || 40)) / 100;
+let ambientVolume = Math.max(0, Math.min(100, storedInt('wod_ambient_vol', 40))) / 100;
 
 // File-based ambient sources — streamed as <audio> elements, routed through Web Audio.
 // GitHub (raw.githubusercontent.com) serves static files with permissive CORS, so
@@ -1673,21 +1713,25 @@ function openIdeaCapture(){
   if(ideaOverlayOpen||!running)return;
   ideaOverlayOpen=true;
   ideaInput.value='';
+  document.getElementById('idea-label').textContent=peaceMode?'Idea':'Idea — clock is running';
   ideaOverlay.classList.add('show');
   playIdeaPing();
-  setTimeout(()=>ideaInput.focus(),50);
+  ideaInput.focus(); // synchronous, so iOS keeps the keyboard up
 }
 function closeIdeaCapture(save){
   if(!ideaOverlayOpen)return;
   ideaOverlayOpen=false;
-  if(save&&ideaInput.value.trim()){ capturedIdeas.push(ideaInput.value.trim()); updateIdeaCount(); }
+  const idea=ideaInput.value.trim();
+  // Only a saved idea resets the clock — open-then-Esc is not a free reprieve.
+  if(save&&idea){ capturedIdeas.push(idea); updateIdeaCount(); lastKeystroke=Date.now(); }
+  ideaInput.value='';
   ideaOverlay.classList.remove('show');
-  lastKeystroke=Date.now();
-  setTimeout(()=>editor.focus(),50);
+  if(running){ if(peaceMode) saveDraft(); editor.focus(); }
 }
 function updateIdeaCount(){
   const n=capturedIdeas.length;
   if(n>0){ ideaCountEl.textContent=n+(n===1?' idea':' ideas'); ideaCountEl.classList.add('visible'); }
+  else ideaCountEl.classList.remove('visible');
 }
 
 ideaInput.addEventListener('keydown',e=>{
@@ -1698,8 +1742,11 @@ ideaInput.addEventListener('keydown',e=>{
 // Reset danger clock while typing in idea input — same rules as editor
 ideaInput.addEventListener('input',()=>{
   if(!running) return;
-  lastKeystroke = Date.now();
+  lastKeystroke = lastInputAt = Date.now();
 });
+const ideaBtn = document.getElementById('idea-btn');
+ideaBtn.addEventListener('pointerdown', e=>e.preventDefault()); // keep the keyboard open
+ideaBtn.addEventListener('click', openIdeaCapture);
 
 // ══════════════════════════════════════════════
 //  THESAURUS (peace mode only)
@@ -1978,18 +2025,33 @@ document.getElementById('toggle-chaos').addEventListener('change',e=>{ useChaos=
 document.getElementById('chaos-hardcore').addEventListener('change',e=>{ chaosHardcore=e.target.checked; storage.set('wod_hardcore', chaosHardcore); });
 
 const CHAOS_NAV_KEYS = new Set(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End','PageUp','PageDown']);
+let composing=false; // mid-composition (accents, IME, Android) — don't move the caret then
+const caretAtEnd = () => editor.selectionStart===editor.value.length && editor.selectionEnd===editor.value.length;
+function caretToEnd(){ const n=editor.value.length; editor.setSelectionRange(n,n); }
+
 function handleChaosKeydown(e){
   if(!useChaos||!running)return;
-  if((e.metaKey||e.ctrlKey)&&e.key==='i')return;
-  if(CHAOS_NAV_KEYS.has(e.key)){ e.preventDefault(); return; }
-  if(e.key==='Backspace'){
-    if(chaosHardcore){ e.preventDefault(); return; }
-    const val=editor.value, pos=editor.selectionStart;
-    if(pos===0){ e.preventDefault(); return; }
-    const cb=val[pos-1];
-    if(cb===' '||cb==='\n'){ e.preventDefault(); return; }
+  if(CHAOS_NAV_KEYS.has(e.key)) e.preventDefault();
+  if((e.metaKey||e.ctrlKey)&&['z','y','a','x'].includes(e.key.toLowerCase())) e.preventDefault();
+}
+// Works on what the browser is about to do rather than which key was pressed, so it
+// also covers selections, cut, undo, Cmd/Option+Backspace and on-screen keyboards.
+function handleChaosBeforeInput(e){
+  if(!useChaos||!running||composing)return;
+  const type=e.inputType||'';
+  if(type.startsWith('history')){ e.preventDefault(); return; }
+  if(type.startsWith('delete')){
+    const ok = !chaosHardcore && caretAtEnd() && /\S$/.test(editor.value)
+      && (type==='deleteContentBackward'||type==='deleteWordBackward');
+    if(!ok) e.preventDefault();
+    return;
   }
-  if(e.key==='Delete'){ e.preventDefault(); }
+  if(type.startsWith('insert') && type!=='insertReplacementText' && !caretAtEnd()){ e.preventDefault(); caretToEnd(); }
+}
+// Clicking or dragging elsewhere snaps the caret back to the end.
+function handleChaosSelection(){
+  if(!useChaos||!running||composing||document.activeElement!==editor)return;
+  if(!caretAtEnd()) caretToEnd();
 }
 
 // ══════════════════════════════════════════════
@@ -2023,9 +2085,6 @@ document.getElementById('options-toggle').addEventListener('click',()=>{
   const arrow=document.getElementById('options-toggle-arrow');
   const open=panel.classList.toggle('open');
   arrow.classList.toggle('open',open);
-  // Reanchor #setup to flex-start when options expand so the mode selector
-  // at the top stays reachable via scroll (flexbox centering clips overflow).
-  document.getElementById('setup').classList.toggle('options-open',open);
 });
 
 // ══════════════════════════════════════════════
@@ -2035,15 +2094,19 @@ let mode=storage.get('wod_goal_mode','time'), goalVal=storage.get('wod_goal_val'
 // Warmup and distraction blocker are baked-in defaults (no longer user-toggleable).
 const useWarmup=true, useDistraction=true;
 let running=false, dead=false, won=false;
-let lastKeystroke=0, sessionStart=0;
-let goalTimer=null, dangerTimer=null, timeRemaining=0;
+let lastKeystroke=0, lastInputAt=0, sessionStart=0, sessionId=null, finishedSession=null;
+let goalTimer=null, dangerTimer=null, timeRemaining=0, activeMs=0, lastTick=0;
 let warmupActive=false, effectiveGrace=5;
 let flowStart=0, inFlow=false;
 const FLOW_THRESHOLD=120;
 let isDistracted=false, distractionCountdown=0, distractionInterval=null;
-let currentDangerPct=0, peakWpm=0, wpmSamples=[], lastKeyWasReal=false, peaceMode=storage.get('wod_peace_mode', false);
-const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1);
+let currentDangerPct=0, peakWpm=0, wpmSamples=[], prevInkLen=0, peaceMode=storage.get('wod_peace_mode', false);
+const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
+  // iPads report themselves as Macs; real Macs have no touch points. Touchscreen laptops
+  // have a fine primary pointer, so they count as desktop.
+  || (navigator.maxTouchPoints > 1 && (/Macintosh/.test(navigator.userAgent) || matchMedia('(pointer:coarse)').matches));
 
+const app                =document.getElementById('app');
 const editor             =document.getElementById('editor');
 const wordcountEl        =document.getElementById('wordcount');
 const timerEl            =document.getElementById('timer-display');
@@ -2070,6 +2133,8 @@ const intentionGhost     =document.getElementById('intention-ghost');
 const intentionInput     =document.getElementById('intention-input');
 const cmdHint            =document.getElementById('cmd-hint');
 const emergencyBtn       =document.getElementById('emergency-btn');
+editor.addEventListener('compositionstart',()=>composing=true);
+editor.addEventListener('compositionend',  ()=>composing=false);
 
 // Init streak on setup
 (function(){
@@ -2195,20 +2260,20 @@ document.querySelectorAll('#mode-opts .opt-btn:not(#custom-goal-btn)').forEach(b
 document.getElementById('custom-goal-btn').addEventListener('click',()=>{
   selectOnly('#mode-opts .opt-btn', document.getElementById('custom-goal-btn'));
   document.getElementById('custom-goal-wrap').classList.add('visible');
-  document.getElementById('custom-goal-input').focus();
+  // Start from the current goal so the number on screen is always the one that runs.
+  const inp=document.getElementById('custom-goal-input');
+  if(!(parseInt(inp.value)>0)) inp.value=goalVal; else setCustomGoal(inp.value);
+  document.getElementById('custom-goal-unit').textContent=mode==='time'?'min':'words';
+  inp.focus(); inp.select();
 });
 
-// Custom goal — toggle time/words based on value + show unit hint
-// User can type e.g. "30" for minutes or switch label via small toggle
-// We detect: if value looks reasonable for words (>60) treat as words, else time
-// Actually: let user pick via a small time/words toggle appearing alongside
-document.getElementById('custom-goal-input').addEventListener('input', e=>{
-  const v=parseInt(e.target.value)||0;
-  if(v>0){
-    goalVal=v;
-    storage.set('wod_goal_val', goalVal);
-  }
-});
+function setCustomGoal(raw){
+  const v=parseInt(raw)||0;
+  if(v>0){ goalVal=v; storage.set('wod_goal_val', goalVal); storage.set('wod_goal_mode', mode); }
+}
+document.getElementById('custom-goal-input').addEventListener('input', e=>setCustomGoal(e.target.value));
+// Left blank or invalid: show the goal that will actually be used.
+document.getElementById('custom-goal-input').addEventListener('blur', e=>{ if(!(parseInt(e.target.value)>0)) e.target.value=goalVal; });
 
 // Unit toggle label — clicking it flips time/words for custom mode
 document.getElementById('custom-goal-unit').addEventListener('click',()=>{
@@ -2345,23 +2410,25 @@ function startSession(){
   initAudio();
   startAmbient();
   setup.classList.add('hidden');
-  editor.value=''; running=true; dead=false; won=false;
+  app.inert=false;
+  editor.value=''; wordcountEl.textContent='0 words'; running=true; dead=false; won=false;
+  sessionId=newId(); finishedSession=null; prevInkLen=0;
+  document.getElementById('setup-notice').textContent='';
   inFlow=false; isDistracted=false;
-  milestonesHit.clear(); capturedIdeas=[]; peakWpm=0; wpmSamples=[];
-  lastKeystroke=Date.now(); sessionStart=Date.now(); flowStart=Date.now();
+  milestonesHit.clear(); capturedIdeas=[]; ideaOverlayOpen=false; peakWpm=0; wpmSamples=[];
+  lastKeystroke=lastInputAt=lastTick=sessionStart=flowStart=Date.now(); activeMs=0;
   setBodyClass(peaceMode ? 'peace' : '');
   barFill.style.width='0%';
   topbar.classList.remove('fade'); flowIndicator.classList.remove('visible');
   ideaCountEl.classList.remove('visible'); distractionOverlay.classList.remove('show');
   cmdHint.classList.add('session-active');
   document.getElementById('cmd-hint-thesaurus').style.display = peaceMode ? 'inline' : 'none';
-  if(peaceMode){
-    emergencyBtn.classList.remove('visible');
-    document.body.classList.remove('has-emergency');
-  } else {
-    emergencyBtn.classList.add('visible');
-    document.body.classList.add('has-emergency');
-  }
+  emergencyBtn.textContent = peaceMode ? 'Finish' : 'Emergency';
+  emergencyBtn.title = peaceMode ? 'Finish early and keep your writing' : "Stop the session and save your work — for when you're interrupted";
+  emergencyBtn.setAttribute('aria-label', peaceMode ? 'Finish session' : 'Emergency exit');
+  emergencyBtn.classList.toggle('finish', peaceMode);
+  emergencyBtn.classList.add('visible');
+  document.body.classList.add('has-emergency');
   editor.placeholder = peaceMode ? 'Begin writing.' : "Begin writing. Don't stop.";
 
   const intention=intentionInput.value.trim();
@@ -2375,8 +2442,10 @@ function startSession(){
   if(count>0){ streakDisplay.textContent=count+(count===1?' day':' days')+' 🔥'; streakDisplay.classList.add('hot'); }
   else{ streakDisplay.textContent=''; streakDisplay.classList.remove('hot'); }
 
-  if(mode==='time'){ timeRemaining=goalVal*60; updateTimerDisplay(); goalTimer=setInterval(tickGoalTimer,1000); }
+  if(mode==='time'){ timeRemaining=goalVal*60; updateTimerDisplay(); }
   else{ timerEl.textContent='0 / '+goalVal+' words'; }
+  goalTimer=setInterval(tickGoal,250);
+  if(!peaceMode) window.addEventListener('beforeunload',warnBeforeLeaving);
 
   if(!peaceMode) dangerTimer=setInterval(tickDanger,80);
 
@@ -2389,6 +2458,8 @@ function startSession(){
     }
   }
   editor.addEventListener('keydown',handleChaosKeydown);
+  editor.addEventListener('beforeinput',handleChaosBeforeInput);
+  document.addEventListener('selectionchange',handleChaosSelection);
   editor.focus();
 }
 
@@ -2401,7 +2472,25 @@ editor.addEventListener('drop',  e=>{ e.preventDefault(); });
 // ══════════════════════════════════════════════
 //  TIMERS
 // ══════════════════════════════════════════════
-function tickGoalTimer(){ if(!running)return; timeRemaining--; updateTimerDisplay(); if(timeRemaining<=0)triggerWin(); }
+// Measures real elapsed time, so background-tab throttling can't stretch a session.
+// Break Through caps each step: a sleeping laptop shouldn't win the session for you.
+function tickGoal(){
+  if(!running)return;
+  const now=Date.now(), dt=now-lastTick; lastTick=now;
+  activeMs+=peaceMode?dt:Math.min(dt,2000);
+  if(mode==='time'){ timeRemaining=Math.max(0,Math.ceil(goalVal*60-activeMs/1000)); updateTimerDisplay(); }
+  checkGoal();
+}
+// Finish at a word boundary, or after a short pause — never mid-word.
+const FINISH_PAUSE=1200;
+function checkGoal(){
+  if(!running)return;
+  const met = mode==='words' ? countWords(editor.value)>=goalVal : timeRemaining<=0;
+  if(!met)return;
+  const betweenWords = !ideaOverlayOpen && !/\S$/.test(editor.value);
+  if(betweenWords || Date.now()-lastInputAt>=FINISH_PAUSE) triggerWin();
+}
+function warnBeforeLeaving(e){ if(running&&editor.value.trim()){ e.preventDefault(); e.returnValue=''; } }
 function updateTimerDisplay(){ const m=Math.floor(timeRemaining/60),s=timeRemaining%60; timerEl.textContent=m+':'+String(s).padStart(2,'0'); }
 
 function tickDanger(){
@@ -2440,47 +2529,60 @@ function tickDanger(){
   if(!ideaOverlayOpen){
     document.body.classList.remove('warn-low','warn-mid','warn-high','in-flow');
     if(pct>=1){ initiateDeath(); return; }
-    if     (inFlow)    document.body.classList.add('in-flow');
-    else if(pct>.66)   document.body.classList.add('warn-high');
+    // Real danger outranks flow; flow only outranks the first, faint warning.
+    if     (pct>.66)   document.body.classList.add('warn-high');
     else if(pct>.33)   document.body.classList.add('warn-mid');
+    else if(inFlow)    document.body.classList.add('in-flow');
     else if(pct>.1)    document.body.classList.add('warn-low');
   } else {
     // Still trigger death if time runs out during idea capture
-    if(pct>=1){ closeIdeaCapture(false); initiateDeath(); return; }
+    if(pct>=1){ closeIdeaCapture(true); initiateDeath(); return; }
   }
 
-  if(mode==='words'){ timerEl.textContent=wc+' / '+goalVal+' words'; if(wc>=goalVal)triggerWin(); }
+  if(mode==='words'){ timerEl.textContent=wc+' / '+goalVal+' words'; }
 }
 
 // ══════════════════════════════════════════════
 //  KEYPRESS
 // ══════════════════════════════════════════════
-// Track whether the last key was a real character (not space/backspace/delete)
-editor.addEventListener('keydown', e=>{
-  const ignored = e.key==='Backspace' || e.key==='Delete' || e.key===' ' ||
-                  e.key==='Enter' || e.key==='Tab' ||
-                  e.metaKey || e.ctrlKey || e.altKey ||
-                  e.key.startsWith('Arrow') || e.key.startsWith('F') ||
-                  e.key==='Shift' || e.key==='CapsLock' || e.key==='Escape';
-  lastKeyWasReal = !ignored && e.key.length === 1;
-}, true);
+// Decide from what landed on the page, not from key events: Android keyboards, dictation
+// and accent keys don't report usable keys. Spaces, line breaks, deletions, pastes and
+// undo don't reset the clock.
+const NOT_WRITING=/^(delete|history|insertFromPaste|insertFromDrop|insertFromYank|insertLineBreak|insertParagraph)/;
+function isRealTyping(e){
+  const ink=editor.value.replace(/\s/g,'').length, grew=ink>prevInkLen;
+  prevInkLen=ink;
+  const type=e.inputType||'';
+  if(!type||NOT_WRITING.test(type)) return false;
+  return grew || (type==='insertText'&&/\S/.test(e.data||''));
+}
 
-editor.addEventListener('input',()=>{
+// Tab indents instead of leaving the page. Shift+Tab still moves focus out (to Emergency / Finish).
+editor.addEventListener('keydown', e=>{
+  if(e.key!=='Tab'||e.shiftKey||e.metaKey||e.ctrlKey||e.altKey||!running) return;
+  e.preventDefault();
+  if(!document.execCommand('insertText',false,'\t')){
+    editor.setRangeText('\t',editor.selectionStart,editor.selectionEnd,'end');
+    editor.dispatchEvent(new Event('input'));
+  }
+});
+
+editor.addEventListener('input',e=>{
   if(!running)return;
   const now=Date.now();
-  if(lastKeyWasReal){
+  lastInputAt=now;
+  if(isRealTyping(e)){
     if(now-lastKeystroke>4000) flowStart=now;
     lastKeystroke=now;
     playKeyClick(currentDangerPct);
   }
   const wc=countWords(editor.value);
-  wordcountEl.textContent=wc+(wc===1?' word':' words');
-  if(peaceMode && mode==='words'){
-    timerEl.textContent=wc+' / '+goalVal+' words';
-    if(wc>=goalVal) triggerWin();
-  }
-  if(!peaceMode) document.body.classList.remove('warn-low','warn-mid','warn-high');
+  wordcountEl.textContent=plural(wc,'word');
+  if(mode==='words') timerEl.textContent=wc+' / '+goalVal+' words';
+  if(peaceMode) queueDraft();
+  else document.body.classList.remove('warn-low','warn-mid','warn-high');
   checkMilestones(wc);
+  checkGoal();
 });
 
 // ══════════════════════════════════════════════
@@ -2531,22 +2633,25 @@ function initiateDeath(){
     }
   },1000);
 
-  // Any interaction cancels death
-  const cancelDeath=()=>{
-    if(!deathConfirmActive)return;
-    clearInterval(deathConfirmTimer);
-    deathConfirmEl.classList.remove('show');
-    deathConfirmActive=false;
-    lastKeystroke=Date.now();
-    if(!peaceMode) dangerTimer=setInterval(tickDanger,80);
-    editor.focus();
-    document.removeEventListener('keydown',cancelDeath);
-    deathConfirmEl.removeEventListener('click',cancelDeath);
-    deathConfirmEl.removeEventListener('touchstart',cancelDeath);
-  };
   document.addEventListener('keydown',cancelDeath);
   deathConfirmEl.addEventListener('click',cancelDeath);
   deathConfirmEl.addEventListener('touchstart',cancelDeath);
+}
+function removeDeathListeners(){
+  document.removeEventListener('keydown',cancelDeath);
+  deathConfirmEl.removeEventListener('click',cancelDeath);
+  deathConfirmEl.removeEventListener('touchstart',cancelDeath);
+}
+// Any interaction cancels death
+function cancelDeath(){
+  if(!deathConfirmActive)return;
+  clearInterval(deathConfirmTimer);
+  deathConfirmEl.classList.remove('show');
+  deathConfirmActive=false;
+  removeDeathListeners();
+  lastKeystroke=Date.now();
+  if(!peaceMode) dangerTimer=setInterval(tickDanger,80);
+  editor.focus();
 }
 
 function triggerDeath(){
@@ -2555,53 +2660,100 @@ function triggerDeath(){
   const avgWpm=wpmSamples.length>0?Math.round(wpmSamples.reduce((a,s)=>a+s.wpm,0)/wpmSamples.length):0;
 
   // Log failed session — you still showed up (text is gone but effort isn't)
-  logSession({ words:wc, seconds:elapsed, avgWpm, peakWpm, date:Date.now(), hour:new Date().getHours(), mode:peaceMode?'peace':'die', outcome:'died', text:null, note:null });
+  logSession({ id:sessionId, words:wc, seconds:elapsed, avgWpm, peakWpm, date:Date.now(), hour:new Date().getHours(), mode:'die', outcome:'died', text:null, note:null });
 
   editor.value=''; setBodyClass('dead');
-  endStats.textContent=wc+' words · '+fmtTime(elapsed)+' · gone forever';
-  setTimeout(()=>endScreen.classList.add('show'),400);
+  endStats.textContent=plural(wc,'word')+' · '+fmtTime(elapsed)+' · gone forever';
+  app.inert=true;
+  setTimeout(()=>{ endScreen.classList.add('show'); document.getElementById('end-heading').focus(); },400);
 }
 
 function triggerWin(){
-  if(won||dead)return; won=true; running=false; clearAll();
+  if(won||dead)return;
+  finishSession('completed','Done.',()=>{
+    const n=incrementStreak();
+    return n===1?'First session complete.':n+' days in a row.';
+  });
+}
+
+// Leaving early: Emergency in Break Through, Finish in Peace. Counts toward totals, not the streak.
+function emergencyExit(){
+  if(!running||dead||won) return;
+  finishSession(peaceMode?'ended':'emergency','Saved.',()=>'Kept in “Your writing”. Download a copy to have it elsewhere too.');
+}
+
+// The session is stored the moment it ends — nothing depends on which button comes next.
+function finishSession(outcome, heading, message){
+  won=true; running=false;
+  if(ideaOverlayOpen){ // time ran out mid-idea: keep it
+    const idea=ideaInput.value.trim(); if(idea) capturedIdeas.push(idea);
+    ideaInput.value=''; ideaOverlayOpen=false;
+  }
+  clearAll();
   setBodyClass(''); barFill.style.width='0%';
-  editor.placeholder = "Begin writing. Don't stop.";
+  editor.placeholder="Begin writing. Don't stop.";
   topbar.classList.add('fade'); flowIndicator.classList.remove('visible');
 
   const wc=countWords(editor.value), elapsed=Math.floor((Date.now()-sessionStart)/1000);
-  const newStreak=incrementStreak();
   const avgWpm=wpmSamples.length>0?Math.round(wpmSamples.reduce((a,s)=>a+s.wpm,0)/wpmSamples.length):0;
-
-  // Stash session data; log happens when user leaves win screen (so we capture the note)
-  pendingSession = {
-    words:wc, seconds:elapsed, avgWpm, peakWpm,
+  finishedSession={
+    id:sessionId, words:wc, seconds:elapsed, avgWpm, peakWpm,
     date:Date.now(), hour:new Date().getHours(),
-    mode:peaceMode?'peace':'die', outcome:'completed',
-    text:editor.value
+    mode:peaceMode?'peace':'die', outcome,
+    text:editor.value, ideas:capturedIdeas.slice(), note:null
   };
-  document.getElementById('win-note-input').value='';
-  document.getElementById('win-heading').textContent='Done.';
+  clearDraft(); // first, so its space is free for the real save
+  const saved=logSession(finishedSession);
+  if(!saved && peaceMode) saveDraft();
 
-  winStats.textContent=wc+' words · '+fmtTime(elapsed);
-  winStreakEl.textContent=newStreak===1?'First session complete.':newStreak+' days in a row.';
+  const msg=message();
+  document.getElementById('win-note-input').value='';
+  document.getElementById('win-heading').textContent=saved?heading:'Not saved.';
+  winStats.textContent=plural(wc,'word')+' · '+fmtTime(elapsed);
+  winStreakEl.textContent=saved?msg:'This browser’s storage is full or blocked. Download your writing now.';
   winWpmEl.textContent=avgWpm>0?'avg '+avgWpm+' wpm · peak '+peakWpm+' wpm':'';
 
-  if(capturedIdeas.length>0){
-    winIdeasList.innerHTML='';
-    capturedIdeas.forEach(idea=>{ const li=document.createElement('li'); li.textContent=idea; winIdeasList.appendChild(li); });
-    winIdeasEl.style.display='block';
-  } else { winIdeasEl.style.display='none'; }
+  winIdeasList.innerHTML='';
+  capturedIdeas.forEach(idea=>{ const li=document.createElement('li'); li.textContent=idea; winIdeasList.appendChild(li); });
+  winIdeasEl.style.display=capturedIdeas.length?'block':'none';
 
-  setTimeout(()=>winScreen.classList.add('show'),300);
+  // Focus the heading, not a button: leftover keystrokes must not press anything.
+  app.inert=true; document.activeElement?.blur();
+  winScreen.scrollTop=0;
+  setTimeout(()=>{ winScreen.classList.add('show'); document.getElementById('win-heading').focus(); },300);
 }
 
-let pendingSession=null;
-function flushPendingSession(){
-  if(!pendingSession) return;
-  const noteEl=document.getElementById('win-note-input');
-  if(noteEl) pendingSession.note=noteEl.value.trim()||null;
-  logSession(pendingSession);
-  pendingSession=null;
+// The note is saved as it's typed.
+document.getElementById('win-note-input').addEventListener('input',e=>{
+  if(!finishedSession) return;
+  finishedSession.note=e.target.value.trim()||null;
+  saveSessionLocally(finishedSession);
+});
+
+// ── Peace-mode draft: survives a refresh, crash or closed tab ──
+let draftTimer=null;
+function queueDraft(){ clearTimeout(draftTimer); draftTimer=setTimeout(saveDraft,400); }
+function saveDraft(){
+  clearTimeout(draftTimer);
+  if(!editor.value.trim()&&!capturedIdeas.length) return;
+  storage.set('wod_draft',{ id:sessionId, text:editor.value, ideas:capturedIdeas, start:sessionStart, date:Date.now() });
+}
+function clearDraft(){ clearTimeout(draftTimer); storage.remove('wod_draft'); }
+function saveDraftOnLeave(){ if(running&&peaceMode) saveDraft(); }
+window.addEventListener('pagehide',saveDraftOnLeave);
+document.addEventListener('visibilitychange',()=>{ if(document.hidden) saveDraftOnLeave(); });
+
+// Called on load: move an interrupted peace session into the archive.
+function recoverDraft(){
+  const d=storage.get('wod_draft',null);
+  if(!d||typeof d.text!=='string') return;
+  const ok=saveSessionLocally({
+    id:d.id, words:countWords(d.text), seconds:Math.max(0,Math.floor((d.date-d.start)/1000)), avgWpm:0, peakWpm:0,
+    date:d.date, hour:new Date(d.date).getHours(), mode:'peace', outcome:'ended', text:d.text, ideas:d.ideas||[], note:null
+  });
+  if(!ok) return;
+  clearDraft();
+  document.getElementById('setup-notice').textContent='Your interrupted peace session was kept — find it in “Your writing”.';
 }
 
 function hideSessionOverlays(){
@@ -2614,57 +2766,18 @@ function hideSessionOverlays(){
   document.body.classList.remove('has-emergency');
 }
 
-// Emergency exit — for when the user has to stop mid-session.
-// Shows the same review screen a completed session uses (Download / Read & copy /
-// Your writing / Again / Change settings), so the user can save the work before leaving.
-// Flagged as won=true to prevent death/double-fire; the pendingSession is tagged
-// outcome='emergency' so it counts toward totals but not streak.
-function emergencyExit(){
-  if(!running || dead || won) return;
-  won = true; running = false;
-  clearAll();
-  setBodyClass(''); barFill.style.width='0%';
-  editor.placeholder = "Begin writing. Don't stop.";
-  topbar.classList.add('fade'); flowIndicator.classList.remove('visible');
-
-  const wc = countWords(editor.value);
-  const elapsed = Math.floor((Date.now() - sessionStart) / 1000);
-  const avgWpm = wpmSamples.length > 0
-    ? Math.round(wpmSamples.reduce((a,s)=>a+s.wpm,0)/wpmSamples.length)
-    : 0;
-
-  pendingSession = {
-    words: wc, seconds: elapsed, avgWpm, peakWpm,
-    date: Date.now(), hour: new Date().getHours(),
-    mode: 'die', outcome: 'emergency',
-    text: editor.value
-  };
-  document.getElementById('win-note-input').value = '';
-  document.getElementById('win-heading').textContent = 'Saved.';
-
-  winStats.textContent = wc + ' words · ' + fmtTime(elapsed);
-  winStreakEl.textContent = "Your work is here — save or copy it before you leave.";
-  winWpmEl.textContent = avgWpm > 0 ? 'avg ' + avgWpm + ' wpm · peak ' + peakWpm + ' wpm' : '';
-
-  if(capturedIdeas.length > 0){
-    winIdeasList.innerHTML = '';
-    capturedIdeas.forEach(idea => { const li = document.createElement('li'); li.textContent = idea; winIdeasList.appendChild(li); });
-    winIdeasEl.style.display = 'block';
-  } else {
-    winIdeasEl.style.display = 'none';
-  }
-
-  setTimeout(() => winScreen.classList.add('show'), 200);
-}
 document.getElementById('emergency-btn').addEventListener('click', emergencyExit);
 
 function clearAll(){
   clearInterval(goalTimer); clearInterval(dangerTimer); clearInterval(distractionInterval);
-  clearInterval(deathConfirmTimer); deathConfirmActive=false; deathConfirmEl.classList.remove('show');
+  clearInterval(deathConfirmTimer); deathConfirmActive=false; deathConfirmEl.classList.remove('show'); removeDeathListeners();
   document.removeEventListener('visibilitychange',handleVisibilityChange);
   window.removeEventListener('blur', handleWindowBlur);
   window.removeEventListener('focus',handleWindowFocus);
   editor.removeEventListener('keydown',handleChaosKeydown);
+  editor.removeEventListener('beforeinput',handleChaosBeforeInput);
+  document.removeEventListener('selectionchange',handleChaosSelection);
+  window.removeEventListener('beforeunload',warnBeforeLeaving);
   stopAmbient();
   hideSessionOverlays();
 }
@@ -2672,16 +2785,28 @@ function clearAll(){
 // ══════════════════════════════════════════════
 //  SAVE / RESET
 // ══════════════════════════════════════════════
-function saveText(){
-  let txt=editor.value;
-  if(capturedIdeas.length>0) txt+='\n\n— Ideas captured —\n'+capturedIdeas.map(i=>'• '+i).join('\n');
-  // Always download — clipboard alone is unreliable on hosted environments
-  const blob=new Blob([txt],{type:'text/plain'});
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);
-  a.download='breakthrough-'+dayKey()+'.txt';
+function downloadText(name, txt){
+  const url=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));
+  const a=document.createElement('a'); a.href=url; a.download=name;
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
-  URL.revokeObjectURL(a.href);
+  setTimeout(()=>URL.revokeObjectURL(url),10000);
+}
+const ideasBlock = ideas => ideas?.length ? '\n\n— Ideas captured —\n'+ideas.map(i=>'• '+i).join('\n') : '';
+
+// Everything in the archive as one readable text file, oldest first.
+function exportArchive(){
+  const list=archivedSessions();
+  if(!list.length) return;
+  downloadText('breakthrough-archive-'+dayKey()+'.txt', list.map(s=>
+    new Date(s.date).toLocaleString()+' · '+plural(s.words,'word')+' · '+fmtTime(s.seconds)
+    +(s.note?'\n'+s.note:'')+'\n\n'+(s.text||'')+ideasBlock(s.ideas)
+  ).join('\n\n────────────────────────\n\n')+'\n');
+}
+
+function saveText(){
+  const txt=editor.value+ideasBlock(capturedIdeas);
+  // Always download — clipboard alone is unreliable on hosted environments
+  downloadText('breakthrough-'+dayKey()+'.txt',txt);
   // Bonus clipboard attempt
   if(navigator.clipboard) navigator.clipboard.writeText(txt).catch(()=>{});
   const f=document.getElementById('saved-flash'); f.classList.add('show'); setTimeout(()=>f.classList.remove('show'),2000);
@@ -2698,7 +2823,6 @@ function showWinText(){
 // Restart with same settings — skips setup entirely.
 // The moment after a death is fragile; removing re-setup friction matters for ADHD users.
 function tryAgain(){
-  if(pendingSession) flushPendingSession();
   endScreen.classList.remove('show'); winScreen.classList.remove('show');
   document.getElementById('win-text-wrap').style.display='none';
   document.getElementById('win-text-area').value='';
@@ -2717,7 +2841,7 @@ function backToSetup(){
   cmdHint.classList.remove('session-active');
   wordcountEl.textContent='0 words'; timerEl.textContent=''; editor.value=''; document.getElementById('win-text-wrap').style.display='none'; document.getElementById('win-text-area').value='';
   running=false; dead=false; won=false; inFlow=false; isDistracted=false;
-  clearAll(); setup.classList.remove('hidden');
+  clearAll(); app.inert=true; setup.classList.remove('hidden');
   applyFont();
   const {count,grace}=getCurrentStreak();
   if(count>0){ const extra=grace?' <span style="font-size:11px;opacity:.6">(grace day available)</span>':''; setupStreakEl.innerHTML=`Current streak: <span>${count} day${count===1?'':'s'}</span>${count>1?' — keep it going':''}${extra}`; }
@@ -2729,12 +2853,13 @@ function backToSetup(){
 // ══════════════════════════════════════════════
 const SUPABASE_URL='https://ewzndlpblksavfonyifm.supabase.co';
 const SUPABASE_KEY='sb_publishable_kH0Z-gEkfZIeTOFlDoSPwQ_SU85TwhE';
-const supa=window.supabase?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
+let supa=null;          // created once the deferred library has loaded
+let syncOnline=false;   // did the last request reach the server?
 
 // Device ID — anonymous, persistent per browser
 function getDeviceId(){
   let id=localStorage.getItem('wod_device_id');
-  if(!id){ id=crypto.randomUUID?crypto.randomUUID():'d-'+Date.now()+'-'+Math.random().toString(36).slice(2); localStorage.setItem('wod_device_id',id); }
+  if(!id){ id=newId(); localStorage.setItem('wod_device_id',id); }
   return id;
 }
 const deviceId=getDeviceId();
@@ -2746,92 +2871,99 @@ const saveLocalSessions = s   => storage.set('wod_sessions', s);
 // All sessions cache (merged local + remote)
 let allSessions=[];
 
-// Push session to Supabase + localStorage
-async function logSession(data){
-  // Always save locally first
+const archivedSessions = () => getLocalSessions().filter(s=>(s.text&&s.text.trim())||s.ideas?.length);
+
+// Insert, or update the record with the same id. Returns false if the browser refused the write.
+function saveSessionLocally(data){
   const local=getLocalSessions();
-  local.push(data);
-  saveLocalSessions(local);
-
-  // Push to Supabase
-  if(supa){
-    try{
-      await supa.from('sessions').insert({
-        device_id: deviceId,
-        words: data.words,
-        seconds: data.seconds,
-        avg_wpm: data.avgWpm||0,
-        peak_wpm: data.peakWpm||0,
-        session_date: data.date,
-        hour: data.hour,
-        mode: data.mode||null,
-        outcome: data.outcome||null
-      });
-    }catch(e){ console.warn('Supabase push failed, saved locally',e); }
-  }
-
-  // Refresh cache
-  await loadAllSessions();
+  const i=data.id?local.findIndex(s=>s.id===data.id):-1;
+  if(i>=0){ data.date=local[i].date; local[i]=data; } else local.push(data);
+  return saveLocalSessions(local);
 }
 
-// Pull all sessions from Supabase, merge with local as fallback
-async function loadAllSessions(){
-  if(supa){
-    try{
-      const {data,error}=await supa
-        .from('sessions')
-        .select('*')
-        .eq('device_id',deviceId)
-        .order('session_date',{ascending:true});
-      if(!error && data){
-        // Map Supabase rows to app format
-        allSessions=data.map(r=>({
-          words:r.words, seconds:r.seconds, avgWpm:r.avg_wpm, peakWpm:r.peak_wpm,
-          date:Number(r.session_date), hour:r.hour, mode:r.mode, outcome:r.outcome
-        }));
-        return;
-      }
-    }catch(e){ console.warn('Supabase pull failed, using local',e); }
-  }
-  // Fallback to localStorage
-  allSessions=getLocalSessions();
+// Only stats leave the device — never text, notes or ideas.
+const toRow = s => ({
+  device_id:deviceId, words:s.words, seconds:s.seconds,
+  avg_wpm:s.avgWpm||0, peak_wpm:s.peakWpm||0,
+  session_date:s.date, hour:s.hour, mode:s.mode||null, outcome:s.outcome||null
+});
+
+// Saves locally (synchronously; returns whether that worked), then pushes stats in the background.
+function logSession(data){
+  const saved=saveSessionLocally(data);
+  pushRows([toRow(data)]);
+  return saved;
 }
 
-// Sync any local-only sessions to Supabase (offline catch-up)
-async function syncLocalToRemote(){
-  if(!supa) return;
-  const local=getLocalSessions();
-  if(local.length===0) return;
+// supabase-js reports failures in `error` rather than throwing, so check both.
+// Anything that fails here is retried by syncLocalToRemote on the next load.
+async function pushRows(rows){
+  if(!supa||!rows.length) return;
   try{
-    const {data:remote}=await supa
-      .from('sessions')
-      .select('session_date')
-      .eq('device_id',deviceId);
-    const remoteDates=new Set((remote||[]).map(r=>Number(r.session_date)));
-    const missing=local.filter(s=>!remoteDates.has(s.date));
-    if(missing.length>0){
-      const rows=missing.map(s=>({
-        device_id:deviceId, words:s.words, seconds:s.seconds,
-        avg_wpm:s.avgWpm||0, peak_wpm:s.peakWpm||0,
-        session_date:s.date, hour:s.hour, mode:s.mode||null, outcome:s.outcome||null
-      }));
-      await supa.from('sessions').insert(rows);
-    }
-  }catch(e){ console.warn('Sync failed',e); }
+    const {error}=await supa.from('sessions').insert(rows);
+    syncOnline=!error;
+    if(error) console.warn('Sync push failed, kept locally',error.message);
+  }catch(e){ syncOnline=false; console.warn('Sync push failed, kept locally',e); }
 }
 
-// Init: load sessions + sync on app start
-(async function(){
-  await syncLocalToRemote();
-  await loadAllSessions();
-})();
+// Every remote row for this device, or null if any page failed. The API caps a response
+// at 1000 rows, so page through.
+async function fetchRemote(){
+  if(!supa) return null;
+  const PAGE=1000, rows=[];
+  try{
+    for(let from=0;;from+=PAGE){
+      const {data,error}=await supa.from('sessions').select('*').eq('device_id',deviceId)
+        .order('session_date',{ascending:true}).range(from,from+PAGE-1);
+      if(error||!data){ syncOnline=false; return null; }
+      rows.push(...data);
+      if(data.length<PAGE) break;
+    }
+    syncOnline=true;
+    return rows;
+  }catch(e){ syncOnline=false; return null; }
+}
+
+// Stats = this device's sessions plus any from linked devices, matched by timestamp.
+async function loadAllSessions(){
+  const remote=await fetchRemote();
+  const byDate=new Map();
+  (remote||[]).forEach(r=>byDate.set(Number(r.session_date),{
+    words:r.words, seconds:r.seconds, avgWpm:r.avg_wpm, peakWpm:r.peak_wpm,
+    date:Number(r.session_date), hour:r.hour, mode:r.mode, outcome:r.outcome
+  }));
+  getLocalSessions().forEach(s=>byDate.set(s.date,s));
+  allSessions=[...byDate.values()].sort((a,b)=>a.date-b.date);
+  return remote;
+}
+
+// Offline catch-up. If the remote list can't be read, do nothing: guessing would create duplicates.
+async function syncLocalToRemote(){
+  const remote=await loadAllSessions();
+  if(!remote) return;
+  const have=new Set(remote.map(r=>Number(r.session_date)));
+  await pushRows(getLocalSessions().filter(s=>!have.has(s.date)).map(toRow));
+}
+
+recoverDraft();
+app.inert=true; // nothing behind the setup screen should be focusable
+loadAllSessions();
+document.addEventListener('DOMContentLoaded',()=>{ // deferred scripts have run by now
+  if(window.supabase){ supa=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY); syncLocalToRemote(); }
+});
 
 function openStats(){
   const overlay=document.getElementById('stats-overlay');
   document.getElementById('device-id-display').textContent=deviceId;
   document.getElementById('device-link-input').value='';
   document.getElementById('device-link-msg').textContent='';
-  loadAllSessions().then(()=>renderStats());
+  renderStats(); // local numbers straight away, linked devices when they arrive
+  loadAllSessions().then(()=>{
+    renderStats();
+    document.getElementById('device-note').textContent = syncOnline
+      ? 'Same ID on two devices = shared stats everywhere. Your text never leaves this device.'
+      : 'Sync is unavailable right now. These stats are from this device only.';
+  });
   overlay.classList.add('show');
 }
 function closeStats(){
@@ -2926,9 +3058,11 @@ function renderStats(){
   // Archive — show only sessions with text (local-only storage)
   const archiveList=document.getElementById('archive-list');
   archiveList.innerHTML='';
-  const local=getLocalSessions().filter(s=>s.text && s.text.trim().length>0);
+  const local=archivedSessions();
+  document.getElementById('archive-export-btn').style.display=local.length?'':'none';
+  document.getElementById('archive-note-local').style.display=local.length?'':'none';
   if(local.length===0){
-    archiveList.innerHTML='<p style="font-family:Lora,serif;font-size:12px;font-style:italic;color:var(--muted);opacity:.5">Completed sessions will appear here.</p>';
+    archiveList.innerHTML='<p style="font-family:Lora,serif;font-size:12px;font-style:italic;color:var(--muted)">Completed sessions will appear here.</p>';
   } else {
     // Most recent first
     local.slice().reverse().forEach((s,idx)=>{
@@ -2937,7 +3071,7 @@ function renderStats(){
       const d=new Date(s.date);
       const dateStr=d.toLocaleDateString(undefined,{month:'short',day:'numeric'})+' · '+d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
       const note=s.note?`<div class="archive-note">${escapeHtml(s.note)}</div>`:'';
-      item.innerHTML=`<div class="archive-date">${dateStr}</div>${note}<div class="archive-meta">${s.words.toLocaleString()} words · ${fmtTime(s.seconds)}</div>`;
+      item.innerHTML=`<div class="archive-date">${dateStr}</div>${note}<div class="archive-meta">${plural(s.words,'word')} · ${fmtTime(s.seconds)}</div>`;
       item.addEventListener('click',()=>openArchiveReader(s));
       archiveList.appendChild(item);
     });
@@ -2952,7 +3086,7 @@ function openArchiveReader(session){
   const text=document.getElementById('archive-reader-text');
   const d=new Date(session.date);
   title.textContent=d.toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'})+(session.note?' — '+session.note:'');
-  text.textContent=session.text||'';
+  text.textContent=(session.text||'')+ideasBlock(session.ideas);
   text.style.fontFamily=FONT_MAP[chosenFont]||FONT_MAP.lora;
   reader.classList.add('show');
 }
@@ -2970,12 +3104,10 @@ function fmtTime(secs)  { return Math.floor(secs/60)+'m '+secs%60+'s'; }
 //  MOBILE SUPPORT
 // ══════════════════════════════════════════════
 
-// Update Cmd+I hint for mobile
+// Touch devices get a "+ idea" button in the top bar instead of the Cmd+I hint.
 if(isMobile){
-  const hint=document.getElementById('cmd-hint');
-  // On mobile, idea capture is less discoverable — could add a tap button later
-  // For now, keep the hint but note touch users won't have Cmd+I
-  hint.innerHTML='<span style="font-size:11px">Long-press</span> or shake for ideas';
+  document.documentElement.classList.add('touch');
+  document.getElementById('idea-tip').textContent='Tap “+ idea” mid-session to capture a thought without breaking your flow.';
 }
 
 // Sync theme-color meta tag with current scheme/mode
@@ -3018,7 +3150,8 @@ if(window.visualViewport){
   });
 }
 
-// Shake-to-capture-idea on mobile (using DeviceMotion)
+// Shake-to-capture-idea (Android only: iOS needs a permission prompt, which would
+// interrupt a running session — the "+ idea" button covers it)
 if(isMobile && window.DeviceMotionEvent){
   let lastShake=0;
   window.addEventListener('devicemotion',e=>{
@@ -3032,9 +3165,8 @@ if(isMobile && window.DeviceMotionEvent){
   });
 }
 
-// Service Worker — requires a separate sw.js file when deployed to GitHub Pages
-// To enable: create sw.js with cache logic, then uncomment:
-// if('serviceWorker' in navigator){ navigator.serviceWorker.register('./sw.js').catch(()=>{}); }
+// Offline support — see sw.js, which must be deployed next to this file.
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
 </body>
 </html>
