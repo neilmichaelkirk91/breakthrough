@@ -18,194 +18,194 @@
 <style>
 *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
 
+/* ── Palette rules (see README, "Color scheme design rationale") ──
+   Measured in OKLCH / WCAG contrast. Keep these true when editing a palette:
+   - Body text is near-neutral and at least 7:1 on every session background.
+   - Secondary text is at least 4.5:1, including at the peak of a warning.
+   - Page backgrounds stay low-saturation; color is saved for state changes.
+   - Warnings step toward red by the same visible amount in every palette. */
 :root {
-  --bg:#f6f1e7; --text:#2a2318; --muted:#73685a;
-  --danger-low:#d4a842; --danger-mid:#c96a28; --danger-high:#b83030;
-  --flow:#c6502a; --flow-bg:#f6ebe0; --idea-bg:#2c3e6b; --transition:0.6s ease;
-  --peace-bg:#f0ede5; --peace-text:#22283a; --peace-muted:#606a81; --peace-accent:#6a92b8;
+  --bg:#f6f1e7; --text:#2a2319; --muted:#60564b;
+  --danger-low:#876114; --danger-mid:#984e07; --danger-high:#a32827;
+  --flow:#b24f25; --flow-bg:#fdf9f1; --idea-bg:#453020; --transition:0.6s ease;
+  --peace-bg:#f2eee6; --peace-text:#2a2319; --peace-muted:#6e6458; --peace-accent:#466e90;
   --border-subtle:rgba(0,0,0,.10); --border-med:rgba(0,0,0,.14);
   --surface-hover:rgba(0,0,0,.04); --surface-active:rgba(0,0,0,.03);
   --toggle-track:rgba(0,0,0,.12); --toggle-thumb:#fff;
-  --warn-low-bg:#f2ead8; --warn-mid-bg:#f0e0cc; --warn-high-bg:#ecd4c4;
-  --pulse-peak:#e8cabb;
+  --warn-low-bg:#f6e6db; --warn-mid-bg:#f6dace; --warn-high-bg:#f6cdc0;
+  --pulse-peak:#f5c3b5;
   --dead-bg:#180a08; --dead-text:#3a1a15;
   --end-bg:#1a0a08; --end-h:#b3685c; --end-sub:#bb645b;
-  --streak-hot:#d04a10; --chaos-c:#8a5e2a; --warmup-c:#4a7a6a; --bd-dot:#d06028;
+  --streak-hot:#993905; --chaos-c:#675540; --warmup-c:#345b7c; --bd-dot:#b24f25;
 }
 
 /* ── PARCHMENT (default, no extra class needed) ── */
 
 /* ── OCEAN ── */
 body.scheme-ocean {
-  --bg:#e2ecf6; --text:#1a2840; --muted:#516885;
-  --danger-low:#c0982e; --danger-mid:#b86828; --danger-high:#a83030;
-  --flow:#d86820; --flow-bg:#dceef4; --idea-bg:#1e3460;
-  --peace-bg:#dce8f5; --peace-text:#1a2840; --peace-muted:#516787; --peace-accent:#b48048;
+  --bg:#e7f2fa; --text:#1b2531; --muted:#495a6b;
+  --danger-low:#866013; --danger-mid:#974d05; --danger-high:#a42828;
+  --flow:#a55725; --flow-bg:#f2f9fd; --idea-bg:#1f3654;
+  --peace-bg:#e6eef4; --peace-text:#1b2531; --peace-muted:#556678; --peace-accent:#8f602e;
   --border-subtle:rgba(26,40,64,.12); --border-med:rgba(26,40,64,.18);
   --surface-hover:rgba(26,40,64,.05); --surface-active:rgba(26,40,64,.03);
   --toggle-track:rgba(26,40,64,.14);
-  --warn-low-bg:#d6e4ee; --warn-mid-bg:#c8d6e8; --warn-high-bg:#c0cade;
-  --pulse-peak:#bec4da;
+  --warn-low-bg:#eae7ec; --warn-mid-bg:#ecdbdd; --warn-high-bg:#eecfcd;
+  --pulse-peak:#efc5c0;
   --dead-bg:#080e1a; --dead-text:#2a3858;
   --end-bg:#060c18; --end-h:#5a7daa; --end-sub:#577bbb;
-  --streak-hot:#d06820; --chaos-c:#4a6a9a; --warmup-c:#a87040; --bd-dot:#d86820;
+  --streak-hot:#8e4208; --chaos-c:#3c5a79; --warmup-c:#74512d; --bd-dot:#a55725;
 }
 body.scheme-ocean.dark {
-  /* bg lifted from 5% to 13% lightness for reduced eye fatigue on long sessions.
-     All bg-derived values lifted proportionally to preserve visual hierarchy. */
-  --bg:#101c32; --text:#b0c4e0; --muted:#6f86b1;
-  --flow:#e89848; --flow-bg:#0e1a2a;
-  --peace-bg:#0e1a30; --peace-text:#a0b8d8; --peace-muted:#6586af; --peace-accent:#d4a060;
+  --bg:#13212b; --text:#c7d2df; --muted:#8799b0; --danger-low:#b08534; --danger-mid:#cf7b3c; --danger-high:#f27168; --idea-bg:#183348;
+  --flow:#ca904c; --flow-bg:#162732;
+  --peace-bg:#18232a; --peace-text:#c7d2df; --peace-muted:#8092a9; --peace-accent:#b89256;
   --border-subtle:rgba(120,160,220,.12); --border-med:rgba(120,160,220,.18);
   --surface-hover:rgba(120,160,220,.07); --surface-active:rgba(120,160,220,.04);
   --toggle-track:rgba(120,160,220,.18);
-  --warn-low-bg:#16202e; --warn-mid-bg:#1c2638; --warn-high-bg:#22202e;
-  --pulse-peak:#28222e;
+  --warn-low-bg:#23232a; --warn-mid-bg:#322428; --warn-high-bg:#422426;
+  --pulse-peak:#4d2424;
   --dead-bg:#080c18; --dead-text:#1e2e48;
   --end-bg:#080c18; --end-h:#5c7eab; --end-sub:#577bbb;
-  --streak-hot:#e09838; --chaos-c:#5a82b8; --warmup-c:#d09868; --bd-dot:#e89848;
+  --streak-hot:#c68c49; --chaos-c:#799ac3; --warmup-c:#b09366; --bd-dot:#ca904c;
 }
 
 /* ── FLORA ── */
 body.scheme-flora {
-  --bg:#e6f0e3; --text:#1e2a1a; --muted:#5b6b53;
-  --danger-low:#b8982e; --danger-mid:#a87028; --danger-high:#983030;
-  --flow:#c85028; --flow-bg:#deeae0; --idea-bg:#2a4a2e;
-  --peace-bg:#e0ece0; --peace-text:#1e2a1a; --peace-muted:#556e55; --peace-accent:#b04868;
+  --bg:#eaf3e8; --text:#1f261d; --muted:#4f5b4c;
+  --danger-low:#866013; --danger-mid:#984e07; --danger-high:#a22726;
+  --flow:#9f5b27; --flow-bg:#f4faf1; --idea-bg:#283b29;
+  --peace-bg:#e8efe7; --peace-text:#1f261d; --peace-muted:#5c6859; --peace-accent:#7f662f;
   --border-subtle:rgba(30,42,26,.12); --border-med:rgba(30,42,26,.18);
   --surface-hover:rgba(30,42,26,.05); --surface-active:rgba(30,42,26,.03);
   --toggle-track:rgba(30,42,26,.14);
-  --warn-low-bg:#dce8d8; --warn-mid-bg:#d4dcc8; --warn-high-bg:#ccd4c0;
-  --pulse-peak:#ccd0ba;
+  --warn-low-bg:#ece8dc; --warn-mid-bg:#eedccf; --warn-high-bg:#efcfc1;
+  --pulse-peak:#f0c4b6;
   --dead-bg:#0a100a; --dead-text:#283828;
   --end-bg:#080e08; --end-h:#5e8553; --end-sub:#64845c;
-  --streak-hot:#c05818; --chaos-c:#5a7a4a; --warmup-c:#a85838; --bd-dot:#c85028;
+  --streak-hot:#88460c; --chaos-c:#475d43; --warmup-c:#695425; --bd-dot:#9f5b27;
 }
 body.scheme-flora.dark {
-  /* bg lifted from 6% to 12% lightness for reduced eye fatigue. */
-  --bg:#162a18; --text:#b0c8a8; --muted:#6d986a;
-  --flow:#d86848; --flow-bg:#121e14;
-  --peace-bg:#141e16; --peace-text:#a0c0a0; --peace-muted:#638f66; --peace-accent:#c47088;
+  --bg:#141f16; --text:#ccd4c5; --muted:#8a9a86; --danger-low:#ac8230; --danger-mid:#cd793a; --danger-high:#f07067; --idea-bg:#1f3022;
+  --flow:#cc8a50; --flow-bg:#1a2519;
+  --peace-bg:#182019; --peace-text:#ccd4c5; --peace-muted:#82927e; --peace-accent:#a8935a;
   --border-subtle:rgba(100,170,100,.12); --border-med:rgba(100,170,100,.18);
   --surface-hover:rgba(100,170,100,.07); --surface-active:rgba(100,170,100,.04);
   --toggle-track:rgba(100,170,100,.18);
-  --warn-low-bg:#1a2a18; --warn-mid-bg:#20281a; --warn-high-bg:#26201a;
-  --pulse-peak:#2c241e;
+  --warn-low-bg:#232117; --warn-mid-bg:#312219; --warn-high-bg:#40231a;
+  --pulse-peak:#4c221b;
   --dead-bg:#08100a; --dead-text:#1e2e1a;
   --end-bg:#08100a; --end-h:#5e8654; --end-sub:#64855d;
-  --streak-hot:#d86838; --chaos-c:#5a9a58; --warmup-c:#c87858; --bd-dot:#d86848;
+  --streak-hot:#c9874d; --chaos-c:#809d79; --warmup-c:#a69463; --bd-dot:#cc8a50;
 }
 
 /* ── INK ── */
 body.scheme-ink {
-  --bg:#f0f0f0; --text:#111111; --muted:#686868;
-  --danger-low:#b89828; --danger-mid:#a86020; --danger-high:#a02020;
-  --flow:#444444; --flow-bg:#eaeaea; --idea-bg:#222222;
-  --peace-bg:#ebebeb; --peace-text:#111111; --peace-muted:#696969; --peace-accent:#444444;
+  --bg:#f0f0f0; --text:#181818; --muted:#575757;
+  --danger-low:#866013; --danger-mid:#974d05; --danger-high:#a22726;
+  --flow:#6c6c6c; --flow-bg:#f8f8f8; --idea-bg:#262626;
+  --peace-bg:#ededed; --peace-text:#181818; --peace-muted:#646464; --peace-accent:#6a6a6a;
   --border-subtle:rgba(0,0,0,.15); --border-med:rgba(0,0,0,.22);
   --surface-hover:rgba(0,0,0,.06); --surface-active:rgba(0,0,0,.04);
   --toggle-track:rgba(0,0,0,.18);
-  --warn-low-bg:#e8e8e0; --warn-mid-bg:#e0dcd0; --warn-high-bg:#d8d0c8;
-  --pulse-peak:#d0c8c0;
+  --warn-low-bg:#f1e5e3; --warn-mid-bg:#f2d9d4; --warn-high-bg:#f2ccc5;
+  --pulse-peak:#f2c2ba;
   --dead-bg:#000000; --dead-text:#222222;
   --end-bg:#000000; --end-h:#767676; --end-sub:#767676;
-  --streak-hot:#888888; --chaos-c:#555555; --warmup-c:#555555; --bd-dot:#666666;
+  --streak-hot:#575757; --chaos-c:#575757; --warmup-c:#575757; --bd-dot:#6c6c6c;
 }
 body.scheme-ink.dark {
-  --bg:#0e0e0e; --text:#e0e0e0; --muted:#808080;
-  --flow:#aaaaaa; --flow-bg:#141414;
-  --peace-bg:#111111; --peace-text:#d8d8d8; --peace-muted:#7e7e7e; --peace-accent:#aaaaaa;
+  --bg:#0f0f0f; --text:#d7d7d7; --muted:#8b8b8b; --danger-low:#a27825; --danger-mid:#c16e2d; --danger-high:#e3645c; --idea-bg:#262626;
+  --flow:#8d8d8d; --flow-bg:#141414;
+  --peace-bg:#111111; --peace-text:#d7d7d7; --peace-muted:#848484; --peace-accent:#8b8b8b;
   --border-subtle:rgba(220,220,220,.12); --border-med:rgba(220,220,220,.20);
   --surface-hover:rgba(220,220,220,.06); --surface-active:rgba(220,220,220,.04);
   --toggle-track:rgba(220,220,220,.18);
-  --warn-low-bg:#181818; --warn-mid-bg:#1e1e1c; --warn-high-bg:#241c1c;
-  --pulse-peak:#2a2020;
+  --warn-low-bg:#1a1211; --warn-mid-bg:#261513; --warn-high-bg:#331816;
+  --pulse-peak:#3e1917;
   --dead-bg:#000000; --dead-text:#1a1a1a;
   --end-bg:#000000; --end-h:#777777; --end-sub:#767676;
-  --streak-hot:#999999; --chaos-c:#888888; --warmup-c:#888888; --bd-dot:#888888;
+  --streak-hot:#8b8b8b; --chaos-c:#8b8b8b; --warmup-c:#8b8b8b; --bd-dot:#8d8d8d;
 }
 
-/* ── MERIDIAN — Blood Meridian: eternal, bloody, ancient.
-   Light: sun-bleached bone and dried blood on cracked earth.
-   Dark:  pitch night lit by molten coals and fresh violence.
-   No cool respite — the warmth is eternal, even in peace mode. */
+/* ── MERIDIAN — Blood Meridian: bone, dried blood, embers.
+   The violence lives in the accents and warnings; the page itself stays
+   quiet enough to write on. Warm throughout, even in peace mode. */
 body.scheme-meridian {
-  --bg:#e6d4b0; --text:#180806; --muted:#6a5339;
-  --danger-low:#a83010; --danger-mid:#82200c; --danger-high:#5a0a08;
-  --flow:#8a3a1a; --flow-bg:#e0ceaa; --idea-bg:#38100a;
-  --peace-bg:#e2d2aa; --peace-text:#180806; --peace-muted:#6c553b; --peace-accent:#8a6840;
+  --bg:#ede1cf; --text:#211511; --muted:#5d4b3e;
+  --danger-low:#7d5803; --danger-mid:#8b4604; --danger-high:#981b1e;
+  --flow:#a4462d; --flow-bg:#f5e9d7; --idea-bg:#371c15;
+  --peace-bg:#e7ded1; --peace-text:#211511; --peace-muted:#6a594b; --peace-accent:#7c5b34;
   --border-subtle:rgba(24,8,6,.15); --border-med:rgba(24,8,6,.22);
   --surface-hover:rgba(24,8,6,.05); --surface-active:rgba(24,8,6,.03);
   --toggle-track:rgba(24,8,6,.18); --toggle-thumb:#e6d4b0;
-  --warn-low-bg:#dcc8a0; --warn-mid-bg:#d0b88c; --warn-high-bg:#b87860;
-  --pulse-peak:#a87058;
+  --warn-low-bg:#eed6c4; --warn-mid-bg:#f0c9b8; --warn-high-bg:#f0bcab;
+  --pulse-peak:#f0b2a1;
   --dead-bg:#0a0402; --dead-text:#3a0e06;
   --end-bg:#080200; --end-h:#c8503a; --end-sub:#b8604c;
-  --streak-hot:#c02010; --chaos-c:#8a3818; --warmup-c:#6a3418; --bd-dot:#947450;
+  --streak-hot:#8c3016; --chaos-c:#67482e; --warmup-c:#684821; --bd-dot:#a4462d;
 }
 body.scheme-meridian.dark {
-  --bg:#060200; --text:#c0785a; --muted:#a86c50;
-  --flow:#e04820; --flow-bg:#0a0402;
-  --peace-bg:#080200; --peace-text:#b07054; --peace-muted:#a86c50; --peace-accent:#a86840;
+  --bg:#1e1110; --text:#d9c7b7; --muted:#a78c7d; --danger-low:#a77c2a; --danger-mid:#c67333; --danger-high:#ea6b62; --idea-bg:#371b17;
+  --flow:#db744b; --flow-bg:#261512;
+  --peace-bg:#1e1413; --peace-text:#d9c7b7; --peace-muted:#9d8273; --peace-accent:#ae8858;
   --border-subtle:rgba(192,120,90,.14); --border-med:rgba(192,120,90,.22);
   --surface-hover:rgba(192,120,90,.06); --surface-active:rgba(192,120,90,.04);
   --toggle-track:rgba(192,120,90,.20);
-  --warn-low-bg:#200806; --warn-mid-bg:#2c0a06; --warn-high-bg:#3c0c08;
-  --pulse-peak:#481008;
+  --warn-low-bg:#291412; --warn-mid-bg:#351614; --warn-high-bg:#421917;
+  --pulse-peak:#4c1a19;
   --dead-bg:#040100; --dead-text:#2a0a06;
   --end-bg:#040100; --end-h:#c8503a; --end-sub:#b8604c;
-  --streak-hot:#f04018; --chaos-c:#d03818; --warmup-c:#c03818; --bd-dot:#d04828;
+  --streak-hot:#db754b; --chaos-c:#b8876c; --warmup-c:#ad8b61; --bd-dot:#db744b;
 }
 
 /* ── VOID ──
-   Light: pale steel-blue field. Cool, clinical, deliberate.
-   Dark:  near-black with electric blue. Maximum sensory reduction for
-   hyperfocus — the only scheme where the dark accent is cooler than the
-   primary, because hyperfocus tunnels want continuity, not celebration. */
+   Light: overcast slate, the dimmest light palette, for bright-screen glare.
+   Dark:  deep indigo-slate with one blue accent. */
 body.scheme-void {
-  --bg:#edf2f8; --text:#0e1828; --muted:#4e6882;
-  --danger-low:#b89020; --danger-mid:#b06020; --danger-high:#a03020;
-  --flow:#2868c0; --flow-bg:#e2ecf6; --idea-bg:#081632;
-  --peace-bg:#e8f0f8; --peace-text:#0e1828; --peace-muted:#4e6882; --peace-accent:#3a6aaa;
+  --bg:#dadee5; --text:#151b24; --muted:#444e5b;
+  --danger-low:#795504; --danger-mid:#894401; --danger-high:#96181c;
+  --flow:#285faf; --flow-bg:#e1e6ed; --idea-bg:#19263f;
+  --peace-bg:#d8dbe0; --peace-text:#151b24; --peace-muted:#505a68; --peace-accent:#33618f;
   --border-subtle:rgba(14,24,40,.12); --border-med:rgba(14,24,40,.18);
   --surface-hover:rgba(14,24,40,.05); --surface-active:rgba(14,24,40,.03);
   --toggle-track:rgba(14,24,40,.14);
-  --warn-low-bg:#dde8f4; --warn-mid-bg:#d0dded; --warn-high-bg:#c8d0e8;
-  --pulse-peak:#bcc8e0;
+  --warn-low-bg:#dfd3d6; --warn-mid-bg:#e3c8c7; --warn-high-bg:#e7bbb6;
+  --pulse-peak:#eab1aa;
   --dead-bg:#04060e; --dead-text:#1a2438;
   --end-bg:#03050e; --end-h:#527ab2; --end-sub:#5276c9;
-  --streak-hot:#2a78d4; --chaos-c:#4a6898; --warmup-c:#3a7888; --bd-dot:#2868c0;
+  --streak-hot:#124b99; --chaos-c:#3c4f67; --warmup-c:#2e5072; --bd-dot:#285faf;
 }
 body.scheme-void.dark {
-  --bg:#0e0e12; --text:#c4cfdd; --muted:#6d7e9f;
-  --flow:#5a9ae0; --flow-bg:#0a0e18;
-  --peace-bg:#0c1018; --peace-text:#b8c8dc; --peace-muted:#6a7ea7; --peace-accent:#6aa4e0;
+  --bg:#13141f; --text:#c8d2de; --muted:#8391a9; --danger-low:#a77c2a; --danger-mid:#c67333; --danger-high:#ea6a62; --idea-bg:#1f2742;
+  --flow:#5d95d2; --flow-bg:#181927;
+  --peace-bg:#15161e; --peace-text:#c8d2de; --peace-muted:#7a88a0; --peace-accent:#6292c3;
   --border-subtle:rgba(160,196,255,.10); --border-med:rgba(160,196,255,.16);
   --surface-hover:rgba(160,196,255,.06); --surface-active:rgba(160,196,255,.04);
   --toggle-track:rgba(160,196,255,.16);
-  --warn-low-bg:#101420; --warn-mid-bg:#14181e; --warn-high-bg:#181420;
-  --pulse-peak:#1e1828;
+  --warn-low-bg:#1f1720; --warn-mid-bg:#2c1a20; --warn-high-bg:#3a1c20;
+  --pulse-peak:#451d20;
   --dead-bg:#04040a; --dead-text:#14182a;
   --end-bg:#03030a; --end-h:#5079b1; --end-sub:#5175c8;
-  --streak-hot:#5a9ae0; --chaos-c:#4a6898; --warmup-c:#5a9898; --bd-dot:#5a9ae0;
+  --streak-hot:#5c94d2; --chaos-c:#7891bd; --warmup-c:#7094ba; --bd-dot:#5d95d2;
 }
 
 /* ── Parchment dark — warm candlelit, differentiated from Ocean ──
    Also acts as the default dark palette: provides --toggle-thumb for any
    scheme+dark rule that doesn't override it. */
 body.dark {
-  --bg:#1a1510; --text:#d8cdb8; --muted:#928166;
-  --danger-low:#c4982e; --danger-mid:#d06828; --danger-high:#d03838;
-  --flow:#e08830; --flow-bg:#1e1812; --idea-bg:#2a2015;
-  --peace-bg:#1c1612; --peace-text:#c8bda8; --peace-muted:#937f5f; --peace-accent:#8aa0b8;
+  --bg:#1a1510; --text:#d7cfbe; --muted:#9d917d;
+  --danger-low:#a87d2b; --danger-mid:#c77434; --danger-high:#ec6c63;
+  --flow:#c8823e; --flow-bg:#211a12; --idea-bg:#35291c;
+  --peace-bg:#1b1713; --peace-text:#d7cfbe; --peace-muted:#938773; --peace-accent:#7693ac;
   --border-subtle:rgba(216,205,184,.12); --border-med:rgba(216,205,184,.18);
   --surface-hover:rgba(216,205,184,.06); --surface-active:rgba(216,205,184,.04);
   --toggle-track:rgba(216,205,184,.18); --toggle-thumb:var(--text);
-  --warn-low-bg:#221a10; --warn-mid-bg:#2a1e14; --warn-high-bg:#2e1e18;
-  --pulse-peak:#34221c;
+  --warn-low-bg:#261812; --warn-mid-bg:#321a14; --warn-high-bg:#401c17;
+  --pulse-peak:#4b1d18;
   --dead-bg:#0a0806; --dead-text:#2a2018;
   --end-bg:#0a0806; --end-h:#91754b; --end-sub:#927541;
-  --streak-hot:#e88830; --chaos-c:#a88848; --warmup-c:#8a9878; --bd-dot:#e08830;
+  --streak-hot:#c9823f; --chaos-c:#a58f6a; --warmup-c:#7996af; --bd-dot:#c8823e;
 }
 body.dark { background:var(--bg); color:var(--text); }
 body.dark.peace     { background:var(--peace-bg); color:var(--peace-text); }
@@ -213,14 +213,14 @@ body.dark.peace     { background:var(--peace-bg); color:var(--peace-text); }
 html, body {
   height:100%; background:var(--bg); color:var(--text);
   font-family:'Lora',Georgia,serif;
-  transition:background var(--transition), filter 0.8s;
+  transition:background var(--transition);
 }
 body.peace     { background:var(--peace-bg); color:var(--peace-text); }
 body.warn-low  { background:var(--warn-low-bg); }
 body.warn-mid  { background:var(--warn-mid-bg); }
 body.warn-high { background:var(--warn-high-bg); animation:pulse .4s ease infinite alternate; }
 body.dead      { background:var(--dead-bg); }
-body.in-flow   { background:var(--flow-bg); filter:brightness(1.025) saturate(1.05); }
+body.in-flow   { background:var(--flow-bg); }
 
 @keyframes pulse { from{background:var(--warn-high-bg)} to{background:var(--pulse-peak)} }
 @keyframes peaceFadeIn  { 0%{opacity:0} 100%{opacity:1} }
@@ -371,8 +371,7 @@ html.touch #cmd-hint { display:none; }
 /* ── Idea capture overlay ── */
 #idea-overlay {
   position:fixed; inset:0;
-  background:rgba(44,62,107,.92);
-  backdrop-filter:blur(3px);
+  background:var(--idea-bg);
   display:flex; flex-direction:column;
   align-items:center; justify-content:center;
   z-index:180; opacity:0; visibility:hidden; pointer-events:none; transition:background .3s, opacity .2s, visibility 0s linear .2s;
@@ -396,18 +395,18 @@ html.touch #cmd-hint { display:none; }
 }
 #idea-label {
   font-family:'EB Garamond',serif; font-size:11px; letter-spacing:.2em; text-transform:uppercase;
-  color:rgba(190,208,245,.9); margin-bottom:12px; display:block;
+  color:rgba(255,255,255,.9); margin-bottom:12px; display:block;
 }
 #idea-input {
   width:100%; background:transparent; border:none;
-  border-bottom:1px solid rgba(160,180,240,.35);
+  border-bottom:1px solid rgba(255,255,255,.35);
   font-family:'Lora',serif; font-size:18px; font-style:italic;
-  color:rgba(220,230,255,.92); padding:8px 0; outline:none;
+  color:rgba(255,255,255,.92); padding:8px 0; outline:none;
 }
-#idea-input::placeholder { color:rgba(190,208,245,.75); }
+#idea-input::placeholder { color:rgba(255,255,255,.75); }
 #idea-hint {
   font-family:'EB Garamond',serif; font-size:11px; letter-spacing:.1em;
-  color:rgba(190,208,245,.85); margin-top:12px; text-align:right;
+  color:rgba(255,255,255,.85); margin-top:12px; text-align:right;
 }
 
 /* ── Distraction overlay ── */
@@ -429,8 +428,7 @@ html.touch #cmd-hint { display:none; }
 /* ── Thesaurus overlay (peace mode only) ── */
 #thesaurus-overlay {
   position:fixed; inset:0;
-  background:rgba(44,62,107,.92);
-  backdrop-filter:blur(3px);
+  background:var(--idea-bg);
   display:flex; align-items:flex-start; justify-content:center;
   padding:12vh 0 48px;
   overflow-y:auto; overscroll-behavior:contain;
@@ -444,43 +442,43 @@ html.touch #cmd-hint { display:none; }
 }
 #thesaurus-label {
   font-family:'EB Garamond',serif; font-size:11px; letter-spacing:.2em; text-transform:uppercase;
-  color:rgba(190,208,245,.9); margin-bottom:12px; display:block;
+  color:rgba(255,255,255,.9); margin-bottom:12px; display:block;
 }
 #thesaurus-input {
   width:100%; background:transparent; border:none;
-  border-bottom:1px solid rgba(160,180,240,.35);
+  border-bottom:1px solid rgba(255,255,255,.35);
   font-family:'Lora',serif; font-size:20px;
   color:#fff; padding:8px 0; outline:none;
-  caret-color:rgba(160,190,240,.9);
+  caret-color:rgba(255,255,255,.9);
 }
-#thesaurus-input::placeholder { color:rgba(190,208,245,.75); font-style:italic; }
-#thesaurus-input:focus { border-bottom-color:rgba(160,190,240,.6); }
+#thesaurus-input::placeholder { color:rgba(255,255,255,.75); font-style:italic; }
+#thesaurus-input:focus { border-bottom-color:rgba(255,255,255,.6); }
 #thesaurus-results {
   margin-top:20px; min-height:180px;
   display:flex; flex-direction:column; gap:22px;
 }
 .thes-sense-label {
   font-family:'Lora',serif; font-style:italic; font-size:13px;
-  color:rgba(190,208,245,.9); line-height:1.5;
+  color:rgba(255,255,255,.9); line-height:1.5;
   padding-left:10px; margin-bottom:10px;
-  border-left:2px solid rgba(160,190,240,.28);
+  border-left:2px solid rgba(255,255,255,.28);
 }
 .thes-sense-words { display:flex; flex-wrap:wrap; gap:6px 8px; }
 .thes-word {
-  font-family:'Lora',serif; font-size:15px; color:rgba(220,230,250,.92);
-  background:rgba(255,255,255,.06); border:1px solid rgba(160,180,240,.22);
+  font-family:'Lora',serif; font-size:15px; color:rgba(255,255,255,.92);
+  background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.22);
   border-radius:3px; padding:6px 12px; cursor:pointer;
   transition:all .15s; font-weight:400;
 }
-.thes-word:hover { background:rgba(160,190,240,.22); color:#fff; border-color:rgba(160,190,240,.55); }
+.thes-word:hover { background:rgba(255,255,255,.22); color:#fff; border-color:rgba(255,255,255,.55); }
 .thes-status {
   font-family:'Lora',serif; font-style:italic; font-size:14px;
-  color:rgba(190,208,245,.85);
+  color:rgba(255,255,255,.85);
 }
 #thesaurus-hint {
   margin-top:20px;
   font-family:'EB Garamond',serif; font-size:11px; letter-spacing:.12em;
-  color:rgba(190,208,245,.85); text-align:center;
+  color:rgba(255,255,255,.85); text-align:center;
 }
 
 /* ── Mode selector ── */
@@ -920,17 +918,18 @@ body.dark #death-confirm { background:rgba(6,8,16,.95); }
   font-family:'EB Garamond',serif; font-size:10px; letter-spacing:.15em;
   text-transform:uppercase; font-weight:500;
   padding:4px 9px; border-radius:3px; cursor:pointer;
-  background:transparent; color:var(--danger-high);
+  /* Solid backing keeps it readable over warnings and dark overlays. */
+  background:var(--bg); color:var(--danger-high);
   border:1px solid var(--danger-high);
   transition:color .2s, border-color .2s, background .2s;
 }
 #emergency-btn.visible { display:inline-flex; }
 #emergency-btn.finish, #emergency-btn.finish:hover { color:var(--peace-muted); border-color:var(--peace-muted); }
-#emergency-btn.finish:hover { background:var(--surface-hover); }
-#emergency-btn:hover { background:rgba(184,48,48,.08); }
+#emergency-btn.finish:hover { background:var(--bg); border-color:var(--text); color:var(--text); }
+#emergency-btn:hover { background:var(--warn-low-bg); }
 /* Nudge topbar's left content right when the emergency button is showing.
    Uses a body class (not :has()) for broader browser support and repaint stability. */
-body.has-emergency #topbar { padding-left:100px; }
+body.has-emergency #topbar { padding-left:max(40px, calc(146px - max(0px, (100vw - 720px) / 2))); }
 @media (max-width:600px) {
   /* Same row and height as the word count and "+ idea" button. */
   #emergency-btn { top:calc(20px + env(safe-area-inset-top)); left:20px; min-height:44px; }
@@ -954,10 +953,6 @@ body.has-emergency #topbar { padding-left:100px; }
   opacity:.7;
 }
 #dark-toggle:hover { opacity:1; background:var(--surface-active); border-color:var(--text); }
-body.dark #dark-toggle { background:rgba(140,170,220,.12); border-color:rgba(140,170,220,.25); color:#c8d0e0; }
-
-/* Dark mode toggle contrast boost */
-body.dark #dark-toggle { background:rgba(140,170,220,.12); border-color:rgba(140,170,220,.25); color:var(--text); }
 
 /* Dark mode setup / win background */
 body.dark #setup { background:var(--bg); }
@@ -1257,12 +1252,12 @@ body.keyboard-open #danger-bar-wrap { padding-top:6px; }
       <div class="font-group">
         <span class="choice-label">Color scheme</span>
         <div id="scheme-opts">
-          <button class="scheme-btn selected" data-scheme="" title="Parchment"><span class="scheme-swatch" style="background:linear-gradient(135deg,#f6f1e7 50%,#2a2318 50%)"></span></button>
-          <button class="scheme-btn" data-scheme="scheme-ocean" title="Ocean"><span class="scheme-swatch" style="background:linear-gradient(135deg,#e8eef6 50%,#1a2840 50%)"></span></button>
-          <button class="scheme-btn" data-scheme="scheme-flora" title="Flora"><span class="scheme-swatch" style="background:linear-gradient(135deg,#edf2ea 50%,#1e2a1a 50%)"></span></button>
-          <button class="scheme-btn" data-scheme="scheme-ink" title="Ink"><span class="scheme-swatch" style="background:linear-gradient(135deg,#f0f0f0 50%,#111111 50%)"></span></button>
-          <button class="scheme-btn" data-scheme="scheme-meridian" title="Meridian"><span class="scheme-swatch" style="background:linear-gradient(135deg,#e8dcc0 50%,#0e0402 50%)"></span></button>
-          <button class="scheme-btn" data-scheme="scheme-void" title="Void"><span class="scheme-swatch" style="background:linear-gradient(135deg,#dce8f4 50%,#0e0e12 50%)"></span></button>
+          <button class="scheme-btn selected" data-scheme="" title="Parchment"><span class="scheme-swatch" style="background:linear-gradient(135deg,#f6f1e7 50%,#2a2319 50%)"></span></button>
+          <button class="scheme-btn" data-scheme="scheme-ocean" title="Ocean"><span class="scheme-swatch" style="background:linear-gradient(135deg,#e7f2fa 50%,#1b2531 50%)"></span></button>
+          <button class="scheme-btn" data-scheme="scheme-flora" title="Flora"><span class="scheme-swatch" style="background:linear-gradient(135deg,#eaf3e8 50%,#1f261d 50%)"></span></button>
+          <button class="scheme-btn" data-scheme="scheme-ink" title="Ink"><span class="scheme-swatch" style="background:linear-gradient(135deg,#f0f0f0 50%,#181818 50%)"></span></button>
+          <button class="scheme-btn" data-scheme="scheme-meridian" title="Meridian"><span class="scheme-swatch" style="background:linear-gradient(135deg,#ede1cf 50%,#211511 50%)"></span></button>
+          <button class="scheme-btn" data-scheme="scheme-void" title="Void"><span class="scheme-swatch" style="background:linear-gradient(135deg,#dadee5 50%,#151b24 50%)"></span></button>
         </div>
         <div id="scheme-name">Parchment</div>
       </div>
